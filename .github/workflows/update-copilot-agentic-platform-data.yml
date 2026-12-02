@@ -1,0 +1,137 @@
+name: Update Copilot and Agentic Platform Data
+
+# Refreshes src/data/copilot-agentic-platform/ (and any new chart icons) from the author's own page,
+# https://www.russrimmerman.com/copilot-agentic-platform/, and opens or updates a pull request when
+# the data changed. It never pushes to main.
+#
+# Two jobs, as in update-lifecycle-data.yml: the first fetches, evaluates and validates the remote
+# data with a read-only token; only the second job holds write permissions and it never runs
+# fetched code. The script needs no dependencies, so there is no pnpm install step.
+#
+# Limitations
+# - Pull requests created with the default GITHUB_TOKEN do not trigger other workflows, so the
+#   "Quality gates" check does not start by itself on the refresh PR (the Vercel preview does,
+#   because it is a GitHub App). Close and reopen the PR, or push an empty commit to the branch,
+#   to run CI before merging. This repository has no PAT or GitHub App secret and none is
+#   requested; adding one would be the only way to remove this step.
+# - Repository setting required: Settings > Actions > General > "Allow GitHub Actions to create
+#   and approve pull requests". If it is off, the PR step fails with a clear error and the branch is
+#   still pushed.
+# - If the source page structure changes or its data looks implausible, the first job fails and
+#   nothing is written. Fix scripts/lib/copilot-agentic-platform-source.mjs and re-run.
+
+on:
+  schedule:
+    # Weekly on Monday at 03:00 UTC (after the lifecycle refresh at 02:00)
+    - cron: '0 3 * * 1'
+  workflow_dispatch: # Allow manual trigger
+
+concurrency:
+  group: update-copilot-agentic-platform-data
+  cancel-in-progress: false
+
+env:
+  REFRESH_BRANCH: automation/copilot-agentic-platform-data
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    name: Fetch and Validate Platform Data
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.refresh.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Fetch, validate and rewrite platform data
+        id: refresh
+        run: |
+          node scripts/update-copilot-agentic-platform-data.mjs --summary .refresh/summary.json
+          echo "changed=$(jq -r .changed .refresh/summary.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload refreshed data
+        if: steps.refresh.outputs.changed == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: copilot-agentic-platform-data
+          path: |
+            src/data/copilot-agentic-platform
+            public/images/copilot-agentic-platform
+            .refresh/summary.json
+          if-no-files-found: error
+
+  publish:
+    needs: fetch
+    if: needs.fetch.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    name: Open or Update Refresh Pull Request
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download refreshed data
+        uses: actions/download-artifact@v8
+        with:
+          name: copilot-agentic-platform-data
+          path: .
+
+      - name: Commit to the refresh branch
+        id: commit
+        run: |
+          git add src/data/copilot-agentic-platform public/images/copilot-agentic-platform
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B "$REFRESH_BRANCH"
+          git commit --no-verify -m 'chore: update Copilot and Agentic Platform data'
+          git push --force origin "HEAD:refs/heads/$REFRESH_BRANCH"
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the pull request
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          old_date=$(jq -r '.old.snapshotDate // "none"' .refresh/summary.json)
+          old_count=$(jq -r '.old.products // "unknown"' .refresh/summary.json)
+          new_date=$(jq -r '.new.snapshotDate' .refresh/summary.json)
+          new_count=$(jq -r '.new.products' .refresh/summary.json)
+          files=$(jq -r '.changedFiles[] | "- `" + . + "`"' .refresh/summary.json)
+          title="chore: refresh Copilot and Agentic Platform data (snapshot ${new_date})"
+          {
+            echo "Automated weekly refresh from https://www.russrimmerman.com/copilot-agentic-platform/ (see \`scripts/update-copilot-agentic-platform-data.mjs\`)."
+            echo
+            echo "| | Catalog snapshot | Products |"
+            echo "| --- | --- | --- |"
+            echo "| Before | ${old_date} | ${old_count} |"
+            echo "| After | ${new_date} | ${new_count} |"
+            echo
+            echo "Release evidence checked: $(jq -r .new.releasesChecked .refresh/summary.json). Roadmap checked: $(jq -r .new.roadmapChecked .refresh/summary.json)."
+            echo
+            echo "Changed files:"
+            echo "$files"
+            echo
+            echo "> Pull requests created by the default \`GITHUB_TOKEN\` do not start the Quality gates workflow. Close and reopen this PR (or push an empty commit to the branch) to run CI before merging."
+          } > .refresh/body.md
+          existing=$(gh pr list --head "$REFRESH_BRANCH" --base main --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh pr edit "$existing" --title "$title" --body-file .refresh/body.md
+          else
+            gh pr create --base main --head "$REFRESH_BRANCH" --title "$title" --body-file .refresh/body.md
+          fi

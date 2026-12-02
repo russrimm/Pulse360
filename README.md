@@ -255,9 +255,27 @@ Key design choices:
 | `devblogs.microsoft.com/*`, `blogs.windows.com`, `blogs.microsoft.com`, `techcommunity.microsoft.com`, `azure.microsoft.com`, `cloudblogs.microsoft.com`, `powerplatform.microsoft.com`, `www.microsoft.com`, `microsoft.com` | Product News feeds                | Public RSS via `/api/proxy-rss` allowlist | 10 min edge / 1 h app |
 | `learn.microsoft.com` (HTML table scrape)                                                                                                                                                                                     | Copilot Studio release plan       | Public                                    | 1 h                   |
 | `learn.microsoft.com/en-us/lifecycle/products/export/`                                                                                                                                                                        | Microsoft product lifecycle dates | Public                                    | daily                 |
-| Bundled catalog snapshot (`src/data/copilot-agentic-platform/`) from `russrimmerman.com/copilot-agentic-platform/`                                                                                                           | Copilot and Agentic Platform chart (product list, descriptions, Learn links, release evidence) | None (static, ships with the app) | n/a (refreshed by updating the snapshot) |
+| Bundled catalog snapshot (`src/data/copilot-agentic-platform/`) from `russrimmerman.com/copilot-agentic-platform/`                                                                                                           | Copilot and Agentic Platform chart (product list, descriptions, Learn links, release evidence) | Public (static, ships with the app) | weekly refresh PR (see below) |
 
 If an upstream is down, feed pages show an actionable retry or unavailable state. Proxy routes use `502` or `503` when callers need to distinguish an upstream failure from an empty feed.
+
+### Refreshing the Copilot and Agentic Platform data
+
+The chart is served from JSON bundled with the app, so it never fetches at request time. The data is
+refreshed from the author's own page, which embeds the catalog, descriptions, and icons and loads the
+release and roadmap evidence from small modules:
+
+```bash
+node scripts/update-copilot-agentic-platform-data.mjs            # fetch, validate, rewrite the data files
+node scripts/update-copilot-agentic-platform-data.mjs --check    # no writes; exit 1 if the data is out of date
+node scripts/update-copilot-agentic-platform-data.mjs --summary out.json   # also write a before/after summary
+```
+
+- **Safe by construction.** Everything is fetched and validated (shape, status values, unique ids, every layer non-empty, links on an allowlist of official Microsoft and GitHub hosts, icons are PNG or self-contained SVG) before any file is written. The product count must stay within 80% to 200% of the committed snapshot; use `--allow-large-change` to override after reviewing a legitimate restructure. Failures exit non-zero with a specific message.
+- **Deterministic.** Totals are computed from the data, key order and formatting are stable, and unchanged source data produces no diff.
+- **Automated.** `.github/workflows/update-copilot-agentic-platform-data.yml` runs every Monday at 03:00 UTC (and on demand). If anything changed it pushes `automation/copilot-agentic-platform-data` and opens or updates a pull request showing the old and new snapshot date and product count; it never pushes to `main`.
+- **Limitation.** Pull requests created with the default `GITHUB_TOKEN` do not start the Quality gates workflow. Close and reopen the refresh PR (or push an empty commit to its branch) to run CI before merging. The repository setting "Allow GitHub Actions to create and approve pull requests" must be on. No extra secrets are used.
+- **Freshness on the page.** The header shows the catalog snapshot date and the release evidence checked date, both read from the JSON.
 
 ---
 
@@ -292,7 +310,7 @@ If an upstream is down, feed pages show an actionable retry or unavailable state
 │   │   └── api/                 # 20+ route handlers (see below)
 │   ├── components/              # Cards, filters, lists, nav, theme toggle
 │   ├── data/
-│   │   └── copilot-agentic-platform/ # Bundled catalog + descriptions for the platform chart
+│   │   └── copilot-agentic-platform/ # Bundled catalog, descriptions, release/roadmap evidence, icon manifest
 │   ├── lib/
 │   │   ├── api.server.ts        # `server-only` Graph client (Message Center)
 │   │   ├── api.client.ts        # Client-side RSS/news fetchers
@@ -687,6 +705,14 @@ pnpm exec playwright show-report  # last HTML report
 ```
 
 Specs live in `tests/`; the Playwright `webServer` configuration starts the app automatically unless `PLAYWRIGHT_BASE_URL` points to an existing server.
+
+The Copilot and Agentic Platform data refresh has its own offline spec, which needs no browser or server, using a small synthetic fixture (success, structure change, implausible drop, untrusted links and icons):
+
+```bash
+pnpm exec playwright test tests/copilot-agentic-platform-refresh.spec.ts --project=chromium
+```
+
+The scheduled workflows are `update-lifecycle-data.yml` (lifecycle JSON, pushes to `main`) and `update-copilot-agentic-platform-data.yml` (platform chart data, opens a pull request); see [Refreshing the Copilot and Agentic Platform data](#refreshing-the-copilot-and-agentic-platform-data).
 
 ---
 
