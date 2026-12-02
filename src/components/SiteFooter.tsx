@@ -4,6 +4,7 @@ const SOURCE_LINKS = [
   { label: 'Microsoft 365 Message Center', href: '/message-center' },
   { label: 'Release Plans', href: '/release-plans' },
   { label: 'Product News', href: '/product-news' },
+  { label: 'Copilot and Agentic Platform', href: '/copilot-agentic-platform' },
   { label: 'MSRC security updates', href: '/msrc' },
   { label: 'Support Lifecycle', href: '/ms-lifecycle' },
 ];

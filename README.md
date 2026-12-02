@@ -58,7 +58,7 @@ Pulse 360° pulls signals from the official Microsoft update channels and render
 - **Product News** — aggregated RSS/Atom feeds for Power BI, Power Apps, Power Automate, Power Platform, Microsoft News, Tech Community, Learn Blog, Copilot, Copilot Studio, Azure AI Foundry, Azure AI/ML, Semantic Kernel, VS Code, Windows, and Microsoft Fabric Blog
 - **AI at Work / Azure Updates** — dedicated feeds with per-item detail pages
 - **Microsoft Product Lifecycle** — end-of-support and retirement dates from the official Microsoft Lifecycle export
-- **Global filtering and search** — Product, Area, Date, and Major Changes filters; case- and whitespace-insensitive search
+- **Copilot and Agentic Platform** — interactive chart of Microsoft Copilot, agent, and platform products across six layers and three trust rails, with search, status filters, release evidence, and Microsoft Learn links (ported from [russrimmerman.com](https://www.russrimmerman.com/copilot-agentic-platform/))- **Global filtering and search** — Product, Area, Date, and Major Changes filters; case- and whitespace-insensitive search
 
 Every list is sorted newest-first, every card is keyboard-navigable, and every page works in both light and dark mode.
 
@@ -145,6 +145,14 @@ same files back both this README and the in-app [About page](https://www.mspulse
 | Dark                                                            | Light                                                             |
 | ---------------------------------------------------------------- | ------------------------------------------------------------------ |
 | ![Security – Dark](public/screenshots/security-dark.png) | ![Security – Light](public/screenshots/security-light.png) |
+
+### Copilot and Agentic Platform
+
+`/copilot-agentic-platform`
+
+| Dark                                                                                                  | Light                                                                                                   |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| ![Copilot and Agentic Platform – Dark](public/screenshots/copilot-agentic-platform-dark.png) | ![Copilot and Agentic Platform – Light](public/screenshots/copilot-agentic-platform-light.png) |
 
 ### Microsoft product lifecycle
 
@@ -247,6 +255,7 @@ Key design choices:
 | `devblogs.microsoft.com/*`, `blogs.windows.com`, `blogs.microsoft.com`, `techcommunity.microsoft.com`, `azure.microsoft.com`, `cloudblogs.microsoft.com`, `powerplatform.microsoft.com`, `www.microsoft.com`, `microsoft.com` | Product News feeds                | Public RSS via `/api/proxy-rss` allowlist | 10 min edge / 1 h app |
 | `learn.microsoft.com` (HTML table scrape)                                                                                                                                                                                     | Copilot Studio release plan       | Public                                    | 1 h                   |
 | `learn.microsoft.com/en-us/lifecycle/products/export/`                                                                                                                                                                        | Microsoft product lifecycle dates | Public                                    | daily                 |
+| Bundled catalog snapshot (`src/data/copilot-agentic-platform/`) from `russrimmerman.com/copilot-agentic-platform/`                                                                                                           | Copilot and Agentic Platform chart (product list, descriptions, Learn links, release evidence) | None (static, ships with the app) | n/a (refreshed by updating the snapshot) |
 
 If an upstream is down, feed pages show an actionable retry or unavailable state. Proxy routes use `502` or `503` when callers need to distinguish an upstream failure from an empty feed.
 
@@ -278,9 +287,12 @@ If an upstream is down, feed pages show an actionable retry or unavailable state
 │   │   ├── release-plans/       # Hub + /azure, /m365 (AI at Work roadmap), /fabric│   │   ├── msrc/                # MSRC vulnerabilities
 │   │   ├── security/            # Security overview
 │   │   ├── product-news/        # Aggregated product news + 15+ subroutes
+│   │   ├── copilot-agentic-platform/ # Interactive Copilot and agentic platform chart
 │   │   ├── powerplatd365/       # Legacy path → redirects (see next.config.js)
 │   │   └── api/                 # 20+ route handlers (see below)
 │   ├── components/              # Cards, filters, lists, nav, theme toggle
+│   ├── data/
+│   │   └── copilot-agentic-platform/ # Bundled catalog + descriptions for the platform chart
 │   ├── lib/
 │   │   ├── api.server.ts        # `server-only` Graph client (Message Center)
 │   │   ├── api.client.ts        # Client-side RSS/news fetchers
@@ -616,6 +628,7 @@ Pulse 360 uses Postgres via Prisma to **cache Microsoft Graph Message Center upd
 | `/powerplatd365`                 | Legacy path — redirects to `/release-plans`                       |
 | `/powerplatd365/release-plans`   | Legacy path — redirects to the AI at Work roadmap, filtered to Dynamics 365 + Power Platform |
 | `/ms-lifecycle`                  | Microsoft product lifecycle — end-of-support and retirement dates |
+| `/copilot-agentic-platform`      | Interactive chart of the Microsoft Copilot and agentic platform   |
 
 ### API routes
 

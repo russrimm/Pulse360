@@ -82,6 +82,13 @@ export const NAV_ITEMS: NavItem[] = [
     icon: { kind: 'symbol', name: 'news' },
   },
   {
+    name: 'Copilot Platform',
+    fullName: 'Microsoft Copilot and Agentic Platform',
+    href: '/copilot-agentic-platform',
+    matches: ['/copilot-agentic-platform'],
+    icon: image('/icons/copilot.svg'),
+  },
+  {
     name: 'Security',
     fullName: 'Microsoft Security',
     href: '/security',
