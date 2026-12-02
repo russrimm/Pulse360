@@ -19,6 +19,7 @@ test('entries are unique, rooted, and cover the shipped sections', () => {
     '/service-health',
     '/release-plans',
     '/product-news',
+    '/copilot-agentic-platform',
     '/security',
     '/ms-lifecycle',
   ]);
@@ -44,6 +45,8 @@ test('child routes and legacy detail routes resolve to their parent section', ()
   expect(findActiveNavItem('/azure-update/123')?.href).toBe('/release-plans');
   expect(findActiveNavItem('/msrc')?.href).toBe('/security');
   expect(findActiveNavItem('/product-news/author/someone')?.href).toBe('/product-news');
+  expect(findActiveNavItem('/copilot-agentic-platform')?.href).toBe('/copilot-agentic-platform');
+  expect(findActiveNavItem('/copilot-agentic-platform-archive')).toBeUndefined();
   expect(findActiveNavItem('/unknown')).toBeUndefined();
 });
 

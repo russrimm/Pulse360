@@ -128,6 +128,17 @@ export default function AboutPage() {
             href="/product-news"
           />
 
+          <h3 className="text-lg font-semibold mt-6 mb-2">🧭 Copilot and Agentic Platform</h3>
+          <p>
+            An interactive chart of the current Microsoft Copilot and agentic platform: six layers from people to platform, framed by three trust rails. Search products, filter by lifecycle status (generally available, preview, Frontier, retiring, and more), and select any product to read what it is, review its release evidence, and open its Microsoft Learn documentation. The chart is ported from the original by Russ Rimmerman at russrimmerman.com.
+          </p>
+          <TourShot
+            name="copilot-agentic-platform"
+            alt="Interactive chart of Microsoft Copilot and agentic platform products grouped into layers, with a search box, status filters, and a details panel"
+            caption="Copilot and Agentic Platform — search, filter by status, and drill into any product."
+            href="/copilot-agentic-platform"
+          />
+
           <h3 className="text-lg font-semibold mt-6 mb-2">🕒 Microsoft Product Lifecycle</h3>
           <p>
             End-of-support and retirement dates for Microsoft products, sourced from the official Microsoft Lifecycle export on learn.microsoft.com. Search and filter to track when products in your environment reach end-of-support.
@@ -167,6 +178,10 @@ export default function AboutPage() {
               <tr className="border-b border-gray-100 dark:border-gray-800">
                 <td className="py-2 pr-4 align-top">Product News</td>
                 <td className="py-2 align-top">Public RSS / Atom feeds from <code>devblogs.microsoft.com</code>, <code>techcommunity.microsoft.com</code>, <code>powerplatform.microsoft.com</code>, and other <code>*.microsoft.com</code> blog domains</td>
+              </tr>
+              <tr className="border-b border-gray-100 dark:border-gray-800">
+                <td className="py-2 pr-4 align-top">Copilot and Agentic Platform</td>
+                <td className="py-2 align-top">Catalog snapshot from the original chart on <code>russrimmerman.com</code>, bundled with the app, with links to <code>learn.microsoft.com</code>, the Microsoft 365 Roadmap feed, and the GitHub Changelog</td>
               </tr>
               <tr>
                 <td className="py-2 pr-4 align-top">Microsoft Product Lifecycle</td>

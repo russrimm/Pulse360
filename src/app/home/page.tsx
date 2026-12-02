@@ -1,4 +1,8 @@
-import { ArrowUpRightIcon, CalendarDaysIcon } from '@heroicons/react/24/outline';
+import {
+  ArrowUpRightIcon,
+  CalendarDaysIcon,
+  Square3Stack3DIcon,
+} from '@heroicons/react/24/outline';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -92,11 +96,23 @@ export default async function HomePage() {
       description: 'Security, service health & incident posture',
     },
     {
+      href: '/copilot-agentic-platform',
+      title: 'Copilot and Agentic Platform',
+      description:
+        'Interactive chart of every Microsoft Copilot, agent, and platform product, with status and Learn links.',
+    },
+    {
       href: '/ms-lifecycle',
       title: 'Microsoft Support Lifecycle',
       description: 'Plan ahead with Microsoft product support dates and Azure feature retirements.',
     },
   ];
+
+  // Cards without a preview screenshot render as wide rows with a symbol.
+  const wideCardIcons: Record<string, typeof CalendarDaysIcon> = {
+    '/copilot-agentic-platform': Square3Stack3DIcon,
+    '/ms-lifecycle': CalendarDaysIcon,
+  };
 
   // Map for card images to eliminate repeated conditional blocks
   const heroImages: Record<string, { src: string; alt: string; priority?: boolean }> = {
@@ -137,60 +153,58 @@ export default async function HomePage() {
             Explore Pulse 360
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {cards.map(card => (
-              <Link
-                key={card.href}
-                href={card.href}
-                className={`group relative flex min-h-64 flex-col overflow-hidden rounded-xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:shadow-none ${
-                  card.href === '/ms-lifecycle' ? 'sm:col-span-2 lg:col-span-4 lg:min-h-52' : ''
-                }`}
-              >
-                <span
-                  className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${
-                    card.href === '/ms-lifecycle'
-                      ? 'from-primary-600 to-primary-400'
-                      : 'from-ink to-accent'
-                  }`}
-                  aria-hidden="true"
-                />
-
-                <div
-                  className={`flex flex-1 ${
-                    card.href === '/ms-lifecycle' ? 'items-center gap-6' : 'flex-col'
+            {cards.map(card => {
+              const WideIcon = wideCardIcons[card.href];
+              const isWide = Boolean(WideIcon);
+              return (
+                <Link
+                  key={card.href}
+                  href={card.href}
+                  className={`group relative flex min-h-64 flex-col overflow-hidden rounded-xl border border-line bg-surface p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:shadow-none ${
+                    isWide ? 'sm:col-span-2 lg:min-h-52' : ''
                   }`}
                 >
-                  {card.href === '/ms-lifecycle' ? (
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent-ink">
-                      <CalendarDaysIcon className="h-7 w-7" aria-hidden="true" />
-                    </div>
-                  ) : (
-                    <Image
-                      src={heroImages[card.href].src}
-                      alt=""
-                      width={160}
-                      height={90}
-                      priority={heroImages[card.href].priority}
-                      className="mt-5 h-16 w-auto max-w-full object-contain object-left dark:brightness-110"
-                    />
-                  )}
-
-                  <div className={card.href === '/ms-lifecycle' ? 'max-w-2xl' : 'pt-6'}>
-                    <h3 className="type-h3 text-ink">
-                      {card.title}
-                    </h3>
-                    <p className="type-body-sm mt-2 text-ink-muted">{card.description}</p>
-                  </div>
-                </div>
-
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
-                  Explore
-                  <ArrowUpRightIcon
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  <span
+                    className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${
+                      card.href === '/ms-lifecycle'
+                        ? 'from-primary-600 to-primary-400'
+                        : 'from-ink to-accent'
+                    }`}
                     aria-hidden="true"
                   />
-                </span>
-              </Link>
-            ))}
+
+                  <div className={`flex flex-1 ${isWide ? 'items-center gap-6' : 'flex-col'}`}>
+                    {WideIcon ? (
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent-ink">
+                        <WideIcon className="h-7 w-7" aria-hidden="true" />
+                      </div>
+                    ) : (
+                      <Image
+                        src={heroImages[card.href].src}
+                        alt=""
+                        width={160}
+                        height={90}
+                        priority={heroImages[card.href].priority}
+                        className="mt-5 h-16 w-auto max-w-full object-contain object-left dark:brightness-110"
+                      />
+                    )}
+
+                    <div className={isWide ? 'max-w-2xl' : 'pt-6'}>
+                      <h3 className="type-h3 text-ink">{card.title}</h3>
+                      <p className="type-body-sm mt-2 text-ink-muted">{card.description}</p>
+                    </div>
+                  </div>
+
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+                    Explore
+                    <ArrowUpRightIcon
+                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </section>
 

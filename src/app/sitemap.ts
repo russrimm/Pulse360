@@ -23,6 +23,7 @@ const STATIC_ROUTES = [
   '/product-news/fabric-blog',
   '/product-news/vscode',
   '/product-news/windows',
+  '/copilot-agentic-platform',
   '/msrc',
   '/ms-lifecycle',
   '/security',

@@ -42,6 +42,11 @@ const targets = [
   { name: 'msrc', path: '/msrc', requiredText: 'CVE-' },
   { name: 'security', path: '/security', requiredText: 'MSRC Portal' },
   { name: 'ms-lifecycle', path: '/ms-lifecycle', requiredText: 'items matching' },
+  {
+    name: 'copilot-agentic-platform',
+    path: '/copilot-agentic-platform',
+    requiredText: 'Generally available',
+  },
   { name: 'about', path: '/about', requiredText: 'Welcome to Pulse 360' },
   {
     name: 'm365-update-detail',
