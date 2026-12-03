@@ -12,6 +12,8 @@ interface ServiceHealthEventsProps {
   result: ListQueryResult<HealthEvent>;
   eventsState: HealthSectionState;
   windowDays: number;
+  /** Per-event link target. Defaults to the Microsoft 365 issue page. */
+  getEventHref?: (event: HealthEvent) => string;
 }
 
 /**
@@ -24,6 +26,7 @@ export function ServiceHealthEvents({
   result,
   eventsState,
   windowDays,
+  getEventHref,
 }: ServiceHealthEventsProps) {
   const isFiltered = hasActiveFilters(params);
 
@@ -95,7 +98,7 @@ export function ServiceHealthEvents({
           ) : (
             <ul className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2 xl:grid-cols-3">
               {result.items.map(event => (
-                <HealthEventCard key={event.id} event={event} />
+                <HealthEventCard key={event.id} event={event} href={getEventHref?.(event)} />
               ))}
             </ul>
           )}

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { ServiceHealthEvents } from '@/components/ServiceHealthEvents';
 import { ServiceHealthOverview } from '@/components/ServiceHealthOverview';
+import { ServiceHealthPostIncidentReviews } from '@/components/ServiceHealthPostIncidentReviews';
 import { ServiceHealthStatusPanel } from '@/components/ServiceHealthStatusPanel';
 import { getServiceHealthAccess } from '@/lib/health/access';
 import { HealthError, toHealthError } from '@/lib/health/errors';
@@ -127,6 +128,12 @@ function ServiceHealthReady({
         basePath="/service-health"
         params={params}
         result={result}
+        eventsState={snapshot.sections.events}
+        windowDays={snapshot.windowDays}
+      />
+
+      <ServiceHealthPostIncidentReviews
+        events={snapshot.events}
         eventsState={snapshot.sections.events}
         windowDays={snapshot.windowDays}
       />

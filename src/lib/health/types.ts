@@ -54,6 +54,8 @@ export interface HealthEvent {
   lastModifiedAt: string;
   endedAt: string | null;
   origin: string;
+  /** True only when the provider has published a post-incident review for this event. */
+  hasPostIncidentReview: boolean;
   details: HealthDetail[];
   posts: HealthPost[];
 }
