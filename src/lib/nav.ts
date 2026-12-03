@@ -89,6 +89,13 @@ export const NAV_ITEMS: NavItem[] = [
     icon: { kind: 'symbol', name: 'news' },
   },
   {
+    name: 'Guided Report',
+    fullName: 'Guided Report',
+    href: '/guided-report',
+    matches: ['/guided-report'],
+    icon: { kind: 'symbol', name: 'news' },
+  },
+  {
     name: 'Copilot Platform',
     fullName: 'Microsoft Copilot and Agentic Platform',
     href: '/copilot-agentic-platform',

@@ -20,6 +20,7 @@ test('entries are unique, rooted, and cover the shipped sections', () => {
     '/azure-service-health',
     '/release-plans',
     '/product-news',
+    '/guided-report',
     '/copilot-agentic-platform',
     '/security',
     '/ms-lifecycle',
