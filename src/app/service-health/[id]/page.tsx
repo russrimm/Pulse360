@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
+import { AiInsights } from '@/components/AiInsights';
 import { LevelChip, SeverityChip } from '@/components/HealthBadges';
 import { SafeHtml } from '@/components/SafeHtml';
 import { ServiceHealthStatusPanel } from '@/components/ServiceHealthStatusPanel';
@@ -122,6 +123,8 @@ function IssueDetail({ event }: { event: HealthEvent }) {
           </a>
         </section>
       ) : null}
+
+      <AiInsights source="servicehealth" id={event.id} className="mt-6" />
 
       {event.impact ? (
         <section className="mt-8" aria-labelledby="impact-heading">

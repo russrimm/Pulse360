@@ -7,6 +7,7 @@ import { LoadingSpinner } from './LoadingSpinner';
 import { releasePlanServiceIcons } from '@/lib/releasePlanIcons';
 import { SafeHtml } from '@/components/SafeHtml';
 import { formatCalendarDate } from '@/lib/date';
+import { AiInsights } from './AiInsights';
 
 interface ReleasePlan {
   id: string;
@@ -222,6 +223,15 @@ export function ReleasePlanDetail({ plan }: ReleasePlanDetailProps) {
                   </div>
                 </div>
               </div>
+
+              <AiInsights
+                source="fabric"
+                id={plan.id}
+                title={plan.title}
+                text={plan.content}
+                published={plan.lastUpdated}
+                className="mb-6"
+              />
 
               {/* Content Sections */}
               <div className="space-y-6">

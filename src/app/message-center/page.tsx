@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { HomeContent } from '@/components/HomeContent';
 import { FilterProvider } from '@/components/FilterContext';
+import { AiInsights } from '@/components/AiInsights';
 import { MessageCenterStatus } from '@/components/MessageCenterStatus';
 import { MessageCenterDigestExport } from '@/components/MessageCenterDigestExport';
 import {
@@ -100,6 +101,7 @@ export default async function MessageCenterPage() {
           </p>
           {hasDatabaseUrl ? <MessageCenterDigestExport /> : null}
         </header>
+        {hasDatabaseUrl ? <AiInsights mode="digest" source="messagecenter" className="mb-6" /> : null}
         {viewState === 'ready' ? (
           <FilterProvider>
             <HomeContent messages={messages} />

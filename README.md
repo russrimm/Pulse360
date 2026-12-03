@@ -26,6 +26,7 @@ _The Pulse 360° landing dashboard. More captures in [Screenshots](#screenshots)
 - [Configuration](#configuration)
   - [Required environment variables](#required-environment-variables)
   - [Optional environment variables](#optional-environment-variables)
+  - [Optional: AI Insights](#optional-ai-insights)
   - [Creating the Microsoft Entra app registration](#creating-the-microsoft-entra-app-registration)
   - [Database (Prisma)](#database-prisma)
 - [Running the app](#running-the-app)
@@ -59,6 +60,7 @@ Pulse 360° pulls signals from the official Microsoft update channels and render
 - **Product News** — aggregated RSS/Atom feeds for Power BI, Power Apps, Power Automate, Power Platform, Microsoft News, Tech Community, Learn Blog, Copilot, Copilot Studio, Azure AI Foundry, Azure AI/ML, Semantic Kernel, VS Code, Windows, and Microsoft Fabric Blog
 - **AI at Work / Azure Updates** — dedicated feeds with per-item detail pages
 - **Microsoft Product Lifecycle** — end-of-support and retirement dates from the official Microsoft Lifecycle export
+- **Optional AI Insights** — plain-language impact summaries per item and a "top 5 most impactful changes this week" digest using Azure OpenAI, OpenAI, or GitHub Models; hidden entirely unless a provider is configured
 - **Copilot and Agentic Platform** — interactive chart of Microsoft Copilot, agent, and platform products across six layers and three trust rails, with search, status filters, release evidence, and Microsoft Learn links (ported from [russrimmerman.com](https://www.russrimmerman.com/copilot-agentic-platform/))- **Global filtering and search** — Product, Area, Date, and Major Changes filters; case- and whitespace-insensitive search
 
 Every list is sorted newest-first, every card is keyboard-navigable, and every page works in both light and dark mode.
@@ -514,6 +516,21 @@ AZURE_CLIENT_SECRET=replace_with_real_secret_value
 | `SERVICE_HEALTH_PUBLIC`                                                                                                | Same semantics as `MESSAGE_CENTER_PUBLIC`, applied to `/service-health` and `/api/service-health/m365`.                                                                                  |
 | `AZURE_HEALTH_SUBSCRIPTION_IDS` | Optional comma-separated subscription GUIDs for Azure Service Health. When set it is an allowlist (only these subscriptions can be shown, and only if the app identity can also read them) and the first match is the default selection. |
 | `AZURE_USE_MANAGED_IDENTITY`, `AZURE_MANAGED_IDENTITY_CLIENT_ID` | Optional. Use an Azure managed identity instead of a client secret for Azure Resource Manager (`true` to opt in; the client ID selects a user-assigned identity). An App Service managed identity is also detected automatically when no client secret is configured. |
+| `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENT`, `AZURE_OPENAI_API_VERSION`                | Optional [AI Insights](#optional-ai-insights) using Azure OpenAI (checked first). Endpoint must be an `https://<resource>.openai.azure.com` style host. `AZURE_OPENAI_API_VERSION` defaults to `2024-10-21`. |
+| `OPENAI_API_KEY`, `OPENAI_MODEL`, `OPENAI_BASE_URL`                                                                    | AI Insights using OpenAI or an OpenAI-compatible endpoint (checked second). `OPENAI_MODEL` defaults to `gpt-4o-mini`; `OPENAI_BASE_URL` must be `https` and defaults to `https://api.openai.com`. |
+| `GITHUB_MODELS_TOKEN` (or `GITHUB_TOKEN`), `GITHUB_MODEL`                                                              | AI Insights using GitHub Models (checked last). The token needs the `models:read` permission. `GITHUB_MODEL` defaults to `openai/gpt-4o-mini`. Prefer `GITHUB_MODELS_TOKEN`: many hosts set `GITHUB_TOKEN` for unrelated reasons. |
+| `AI_DAILY_LIMIT`                                                                                                       | Maximum model calls per UTC day across all AI routes. Default `200`, maximum `100000`. Cache hits do not count.                                                                          |
+| `AI_INSIGHTS_PUBLIC`                                                                                                   | Same semantics as `MESSAGE_CENTER_PUBLIC`, applied to AI routes for public sources (Azure, AI at Work roadmap, Fabric, Product News, release-plan digest). Message Center and Service Health AI use their own flags. |
+
+### Optional: AI Insights
+
+AI Insights adds plain-language impact summaries to individual items and a "top 5 most impactful changes this week" digest. It is **off by default**: with no provider configured, `/api/ai/status` reports `{ "enabled": false }`, the AI routes return `503`, and no AI control is rendered anywhere.
+
+- **Provider selection** is by environment variables, first match wins: Azure OpenAI, then OpenAI, then GitHub Models. All three use the OpenAI chat-completions format, so no SDK is needed. Use a chat model such as `gpt-4o-mini`.
+- **Where it appears.** A single `AiInsights` component is mounted on Message Center detail, Service Health issue detail, Azure update and AI at Work roadmap detail, Fabric roadmap detail, and Product News cards. Digests appear on the Message Center page and the Release Plans hub (Azure plus AI at Work roadmap, last 7 days). Release Planner (`releaseplans.microsoft.com`) is retired and is not used.
+- **Cost controls.** Results are cached in Postgres (`ApiCache`), so identical items are never summarized twice; calls are limited per UTC day (`AI_DAILY_LIMIT`, tracked in `ApiUsage`). Without `DATABASE_URL` the cache and counter are in memory per instance, which only loosely bounds spend on serverless.
+- **Access.** Tenant data follows its existing gate (`MESSAGE_CENTER_PUBLIC`, `SERVICE_HEALTH_PUBLIC`, sign-in). Public sources use `AI_INSIGHTS_PUBLIC` with the same semantics, so a deployment with sign-in configured requires sign-in for AI too.
+- **Safety.** Keys never leave the server. Message Center, Service Health, Azure, and AI at Work items are resolved server-side from IDs, so the API cannot be used to summarize arbitrary text. Feed text is reduced to plain text, length capped, and fenced as untrusted data in the prompt. Model output is parsed defensively, stripped of HTML and links, and rendered as plain text; links in digests are built by the server, never by the model. Summaries are labeled as AI-generated.
 
 ### Creating the Microsoft Entra app registration
 
@@ -661,6 +678,9 @@ All routes are under `/api/*`. The protected sync endpoint performs the only mut
 | `/api/cron/sync-messages`                                                                            | Bearer-protected Message Center synchronization                                                                  |
 | `/api/briefing/digest?days=7&format=csv\|json\|md`                                                    | Message Center digest of Power Platform and Copilot Studio posts (`days` 1–90). Same access gate as `/api/messages`; CSV cells that start with `=`, `+`, `-`, or `@` are prefixed with `'` to block formula injection |
 | `/api/cron/briefing-snapshot`                                                                        | Bearer-protected Monday job that upserts the week's briefing items per product into `BriefingSnapshot` (`?week=YYYY-MM-DD` Monday to re-run a week) |
+| `/api/ai/status`                                                                                     | `{ enabled, provider }` for optional AI Insights; never returns keys or endpoints                                |
+| `/api/ai/summarize` (POST)                                                                           | Plain-language summaries for up to 10 items (`{ source, ids }`, or `{ source, items }` for Fabric and Product News). Gated per source; `503` when no provider is configured, `429` at the daily limit |
+| `/api/ai/impact-digest?source=messagecenter\|releaseplans&limit=5`                                  | Top N most impactful changes in the last 7 days; same gating and errors as `/api/ai/summarize`                   |
 | `/api/image-proxy?url=https://...`                                                                   | Allowlisted Microsoft image proxy; rejects redirects, non-images, SVG, and oversized responses                  |
 | `/api/mslifecycle`                                                                                   | Cached Microsoft Lifecycle data with stale-data fallback                                                         |
 | `/api/msrc?monthId=YYYY-Mmm`                                                                         | Proxies MSRC CVRF months list or a specific month; validates `monthId` strictly                                  |
@@ -918,6 +938,7 @@ jobs on App Service.
 - **RSS proxy is allowlisted.** `/api/proxy-rss` only fetches HTTPS URLs whose hostname is in a fixed `*.microsoft.com` set. Redirects are read manually (`redirect: 'manual'`) to prevent the proxy from being used to reach arbitrary hosts.
 - **MSRC input is validated.** `/api/msrc?monthId=...` rejects anything not matching `^\d{4}-[A-Za-z]{3}$` before forwarding to MSRC, preventing path injection.
 - **HTML from feeds is sanitized** with `sanitize-html` before rendering to mitigate stored XSS from upstream feeds.
+- **AI output is untrusted.** Optional AI Insights never sends keys to the browser, caps and fences feed text in prompts, rejects non-Azure OpenAI hosts (SSRF and key exfiltration), refuses provider redirects, and renders model output as plain text with server-built links only.
 - **Remote SVG is blocked.** The Next.js image loader and `/api/image-proxy` reject remote SVG content; local reviewed icons remain available.
 - **Dependency provenance is enforced.** CI rejects internal package-feed URLs and weak SHA-1 lockfile integrity metadata.
 

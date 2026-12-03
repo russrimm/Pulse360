@@ -1,4 +1,5 @@
 import { getM365Update } from '@/lib/api.server';
+import { AiInsights } from '@/components/AiInsights';
 import { sanitizeFeedHtml } from '@/lib/feed/sanitize';
 import { notFound } from 'next/navigation';
 import { format } from 'date-fns';
@@ -196,6 +197,7 @@ export default async function M365UpdatePage({ params }: M365UpdatePageProps) {
                     {update.title}
                   </h1>
                 </div>
+                <AiInsights source="m365" id={update.id} className="mt-2" />
                 <div className="mt-2 text-sm text-gray-600 dark:text-gray-400 flex-grow">
                   <div
                     className="prose dark:prose-invert prose-sm max-w-none"
