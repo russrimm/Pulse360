@@ -1,7 +1,6 @@
 import { XMLParser } from 'fast-xml-parser';
 import { ProductNews } from './types';
 import { getFeedItemId, getFeedTimestamp, normalizeFeedItems } from './feed/normalize';
-import { COPILOT_STUDIO_RELEASE_URL, COPILOT_STUDIO_RELEASE_WAVE_LABEL } from '@/lib/feed/sources';
 
 interface RssItem {
   guid?: string | { '#text'?: string };
@@ -196,71 +195,15 @@ export async function getPowerBINews(): Promise<ProductNews[]> {
 }
 
 export async function getCopilotStudioNews(): Promise<ProductNews[]> {
-  try {
-    const response = await fetch('/api/copilot-studio-news', {
-      next: { revalidate: 3600 }, // Cache for 1 hour
-    });
+  const response = await fetch('/api/copilot-studio-news', {
+    next: { revalidate: 3600 }, // Cache for 1 hour
+  });
 
-    if (!response.ok) {
-      return [];
-    }
-
-    const html = await response.text();
-
-    // Extract the table data using regex
-    const tableRegex = /<table[^>]*>([\s\S]*?)<\/table>/g;
-    const rowRegex = /<tr[^>]*>([\s\S]*?)<\/tr>/g;
-    const cellRegex = /<td[^>]*>([\s\S]*?)<\/td>/g;
-
-    const tables = html.match(tableRegex) || [];
-    const features: ProductNews[] = [];
-
-    for (const table of tables) {
-      const rows = table.match(rowRegex) || [];
-
-      // Skip header row
-      for (let i = 1; i < rows.length; i++) {
-        const cells = rows[i].match(cellRegex);
-        if (cells && cells.length >= 4) {
-          const featureCell = cells[0];
-          const enabledFor = cells[1].replace(/<[^>]*>/g, '').trim();
-          const publicPreview = cells[2].replace(/<[^>]*>/g, '').trim();
-          const generalAvailability = cells[3].replace(/<[^>]*>/g, '').trim();
-
-          // Extract feature name and link
-          let feature = featureCell.replace(/<[^>]*>/g, '').trim();
-          let link = COPILOT_STUDIO_RELEASE_URL;
-
-          // Try to find a link in the feature cell
-          const linkMatch = featureCell.match(/<a[^>]*href="([^"]*)"[^>]*>([^<]*)<\/a>/);
-          if (linkMatch && linkMatch[1]) {
-            const href = linkMatch[1];
-            if (href.startsWith('/')) {
-              link = `https://learn.microsoft.com${href}`;
-            } else if (href.startsWith('http')) {
-              link = href;
-            }
-            // Update feature name to match the link text
-            feature = linkMatch[2].trim();
-          }
-
-          features.push({
-            id: `${link}#${feature.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-            title: feature,
-            description: `Enabled for: ${enabledFor}\nPublic Preview: ${publicPreview}\nGeneral Availability: ${generalAvailability}`,
-            link: link,
-            publishDate: '',
-            author: '',
-            categories: ['Release Plan', COPILOT_STUDIO_RELEASE_WAVE_LABEL],
-          });
-        }
-      }
-    }
-
-    return features;
-  } catch {
-    return [];
+  if (!response.ok) {
+    throw new Error('Copilot Studio roadmap items are temporarily unavailable.');
   }
+
+  return (await response.json()) as ProductNews[];
 }
 
 export async function getLearnBlogNews(): Promise<ProductNews[]> {

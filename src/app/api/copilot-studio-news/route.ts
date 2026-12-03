@@ -1,42 +1,34 @@
 import { NextResponse } from 'next/server';
-import { COPILOT_STUDIO_RELEASE_URL } from '@/lib/feed/sources';
-import { readMicrosoftFeedBody } from '@/lib/feed/upstream';
+import { selectProductUpdates, toRoadmapProductNews } from '@/lib/roadmap-source';
+import { getM365UpdateSummaries } from '@/lib/update-summaries';
 
+const COPILOT_STUDIO_PRODUCT = /copilot studio/i;
+
+// The Learn release plan page this route used to scrape now redirects to the AI at
+// Work roadmap, so Copilot Studio plans come from the shared roadmap data layer.
 export async function GET() {
   try {
-    const response = await fetch(COPILOT_STUDIO_RELEASE_URL, {
-      headers: {
-        Accept: 'text/html',
-        'User-Agent':
-          'Mozilla/5.0 (compatible; Pulse360/1.0; +https://github.com/russrimm/Pulse360)',
-      },
-      next: { revalidate: 3600 },
-      signal: AbortSignal.timeout(15_000),
-    });
+    const updates = await getM365UpdateSummaries();
+    const items = selectProductUpdates(updates, COPILOT_STUDIO_PRODUCT).map(toRoadmapProductNews);
 
-    if (!response.ok) {
-      console.error('Failed to fetch Copilot Studio news:', {
-        status: response.status,
-        statusText: response.statusText,
-        url: response.url,
-      });
+    if (!items.length) {
       return NextResponse.json(
-        { error: 'Copilot Studio release plan unavailable' },
+        { error: 'Copilot Studio roadmap items unavailable' },
         { status: 502 }
       );
     }
 
-    const html = await readMicrosoftFeedBody(response);
-    return new NextResponse(html, {
+    return NextResponse.json(items, {
       headers: {
-        'Content-Type': 'text/html; charset=utf-8',
         'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=1800',
-        'Content-Security-Policy': "default-src 'none'; sandbox",
         'X-Content-Type-Options': 'nosniff',
       },
     });
   } catch (error) {
-    console.error('Error fetching Copilot Studio news:', error);
-    return NextResponse.json({ error: 'Copilot Studio release plan unavailable' }, { status: 502 });
+    console.error('Error loading Copilot Studio roadmap items:', error);
+    return NextResponse.json(
+      { error: 'Copilot Studio roadmap items unavailable' },
+      { status: 502 }
+    );
   }
 }

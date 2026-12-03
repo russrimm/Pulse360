@@ -437,5 +437,6 @@ test.describe('release plan section', () => {
       'both'
     );
     expect(result.status).toBe('ok');
+    expect(result.note).toContain('AI at Work roadmap');
   });
 });

@@ -39,7 +39,7 @@ export interface ReleasePlanProvider {
 }
 
 export const RELEASE_PLAN_UNAVAILABLE_NOTE =
-  'Release plan data is currently unavailable: the Release Planner source has been retired. Check the Microsoft 365 roadmap for upcoming features.';
+  'Release plan data is currently unavailable: the AI at Work roadmap returned no data, and Release Planner (releaseplans.microsoft.com) is retired. Check the Microsoft 365 roadmap for upcoming features.';
 
 /** Days after the briefing Monday that count as "coming soon". */
 export const RELEASE_PLAN_LOOKAHEAD_DAYS = 60;
@@ -125,7 +125,7 @@ export async function loadReleasePlanSection(
     return {
       status: 'ok',
       features: selectUpcomingFeatures(records, weekKey, scope),
-      note: `Preview or GA in the next ${RELEASE_PLAN_LOOKAHEAD_DAYS} days`,
+      note: `Preview or GA in the next ${RELEASE_PLAN_LOOKAHEAD_DAYS} days (source: AI at Work roadmap)`,
     };
   } catch {
     return { status: 'unavailable', note: RELEASE_PLAN_UNAVAILABLE_NOTE };

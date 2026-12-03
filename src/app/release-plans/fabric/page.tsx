@@ -1,4 +1,5 @@
 import { FabricRoadmapContent } from '@/components/FabricRoadmapContent';
+import { SourceNote } from '@/components/SourceNote';
 import Image from 'next/image';
 import { getFabricRoadmaps, type FabricRoadmapItem } from '@/lib/fabricApi';
 import { toExcerpt } from '@/lib/update-summaries';
@@ -65,6 +66,10 @@ export default async function FabricReleasePlansPage() {
             <p className="type-body mt-2 text-ink-muted">Browse upcoming and shipped features from the Microsoft Fabric public roadmap.</p>
           </div>
         </div>
+        <SourceNote
+          source="Microsoft Fabric roadmap (Fabric release plan API)"
+          href="https://roadmap.fabric.microsoft.com"
+        />
         {failedProductIds.length > 0 && (
           <p
             role="status"

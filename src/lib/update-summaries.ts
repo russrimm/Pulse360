@@ -16,27 +16,36 @@ const CACHE_TTL_MS = 60 * 60 * 1000;
 interface CacheEntry<T> {
   value: T;
   expiresAt: number;
+  fetchedAt: number;
 }
 
 function createTtlMemo<T>(load: () => Promise<T[]>) {
   let entry: CacheEntry<T[]> | null = null;
   let inflight: Promise<T[]> | null = null;
 
-  return async function read(): Promise<T[]> {
+  async function read(): Promise<T[]> {
     if (entry && entry.expiresAt > Date.now()) return entry.value;
     if (inflight) return inflight;
 
     inflight = load()
       .then(value => {
         // An empty result usually means the upstream failed; do not pin it.
-        if (value.length > 0) entry = { value, expiresAt: Date.now() + CACHE_TTL_MS };
+        if (value.length > 0) {
+          const now = Date.now();
+          entry = { value, expiresAt: now + CACHE_TTL_MS, fetchedAt: now };
+        }
         return value;
       })
       .finally(() => {
         inflight = null;
       });
     return inflight;
-  };
+  }
+
+  /** When the cached copy was fetched from the source, or null when nothing is cached. */
+  read.fetchedAt = (): number | null => entry?.fetchedAt ?? null;
+
+  return read;
 }
 
 export function toExcerpt(html: string, maxLength: number = EXCERPT_LENGTH): string {

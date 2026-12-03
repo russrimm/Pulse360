@@ -94,9 +94,9 @@ export default function AboutPage() {
             href="/release-plans"
           />
 
-          <h3 className="text-lg font-semibold mt-6 mb-2">🧵 Fabric &amp; Power Platform Roadmap</h3>
+          <h3 className="text-lg font-semibold mt-6 mb-2">🧵 Fabric Roadmap</h3>
           <p>
-            The official Fabric and Power Platform roadmap grouped by product area with collapsible sections and drill-through detail pages.
+            The official Fabric roadmap grouped by product area with collapsible sections and drill-through detail pages. Dynamics 365 and Power Platform plans moved to the AI at Work roadmap when Release Planner was retired.
           </p>
           <TourShot
             name="fabric-roadmap"
@@ -168,12 +168,12 @@ export default function AboutPage() {
                 <td className="py-2 align-top">MSRC CVRF API — <code>api.msrc.microsoft.com/cvrf/v3.0</code> (public)</td>
               </tr>
               <tr className="border-b border-gray-100 dark:border-gray-800">
-                <td className="py-2 pr-4 align-top">Azure Updates &amp; AI at Work Roadmap</td>
+                <td className="py-2 pr-4 align-top">Azure Updates, AI at Work Roadmap &amp; Copilot Studio plans</td>
                 <td className="py-2 align-top">Microsoft Release Communications API — <code>www.microsoft.com/releasecommunications/api/v2</code> (<code>/azure</code> and <code>/m365</code>, the AI at Work roadmap data including Dynamics 365, Power Platform, and Dataverse; public)</td>
               </tr>
               <tr className="border-b border-gray-100 dark:border-gray-800">
                 <td className="py-2 pr-4 align-top">Fabric Roadmap</td>
-                <td className="py-2 align-top">Release Planner API — <code>releaseplanner.azure-api.net</code> (public)</td>
+                <td className="py-2 align-top">Fabric release plan API — <code>releaseplanner.azure-api.net</code> (public). The Release Planner web site (<code>releaseplans.microsoft.com</code>) was retired and is no longer used.</td>
               </tr>
               <tr className="border-b border-gray-100 dark:border-gray-800">
                 <td className="py-2 pr-4 align-top">Product News</td>
