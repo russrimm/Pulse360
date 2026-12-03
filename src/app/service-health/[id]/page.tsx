@@ -8,6 +8,7 @@ import { StatusChip } from '@/components/StatusChip';
 import { getServiceHealthAccess } from '@/lib/health/access';
 import { HealthError, toHealthError } from '@/lib/health/errors';
 import { getM365HealthIssue, isM365HealthConfigured } from '@/lib/health/m365';
+import { incidentReportHref } from '@/lib/health/pir';
 import { CLASSIFICATION_LABELS, formatHealthDate, isValidHealthIssueId } from '@/lib/health/status';
 import type { HealthEvent } from '@/lib/health/types';
 
@@ -98,6 +99,29 @@ function IssueDetail({ event }: { event: HealthEvent }) {
           <Field key={detail.name} label={detail.name} value={detail.value} />
         ))}
       </dl>
+
+      {event.hasPostIncidentReview && incidentReportHref(event.id) ? (
+        <section
+          className="mt-8 rounded-xl border border-accent/25 bg-accent-soft px-4 py-4"
+          aria-labelledby="pir-heading"
+          data-service-health-section="post-incident-review"
+        >
+          <h2 id="pir-heading" className="type-h3 text-accent-ink">
+            Post-incident review
+          </h2>
+          <p className="type-body-sm mt-1 text-ink-muted">
+            Microsoft published a review of what happened and how it will be prevented. It downloads
+            as a Word document.
+          </p>
+          <a
+            href={incidentReportHref(event.id) ?? undefined}
+            data-post-incident-review-link={event.id}
+            className="type-body-sm mt-3 inline-flex min-h-9 items-center rounded-lg border border-line-strong bg-surface px-4 font-medium text-ink hover:bg-surface-sunken focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            Download post-incident review
+          </a>
+        </section>
+      ) : null}
 
       {event.impact ? (
         <section className="mt-8" aria-labelledby="impact-heading">

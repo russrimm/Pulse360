@@ -14,6 +14,7 @@ import {
   isGraphMicrosoftHost,
 } from '../graph-token';
 import { HealthError, GRAPH_HEALTH_PERMISSION } from './errors';
+import { hasPublishedPostIncidentReview } from './pir';
 import {
   classificationFromGraph,
   compareEvents,
@@ -314,6 +315,7 @@ export function normalizeGraphIssue(raw: unknown): HealthEvent | null {
     lastModifiedAt: asIsoOrEmpty(issue.lastModifiedDateTime) || startedAt,
     endedAt,
     origin: asString(issue.origin),
+    hasPostIncidentReview: hasPublishedPostIncidentReview(status, id),
     details,
     posts: normalizePosts(issue.posts),
   };
