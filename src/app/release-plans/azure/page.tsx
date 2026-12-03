@@ -1,4 +1,5 @@
 import { AzureUpdateCard } from '@/components/AzureUpdateCard';
+import { SourceNote } from '@/components/SourceNote';
 import { UpdatesExplorer } from '@/components/UpdatesExplorer';
 import { parseListParams, queryList, type ListQueryConfig } from '@/lib/list-query';
 import type { AzureUpdate } from '@/lib/types';
@@ -43,6 +44,7 @@ interface AzureUpdatesPageProps {
 export default async function AzureUpdatesEmbeddedPage({ searchParams }: AzureUpdatesPageProps) {
   const params = parseListParams(await searchParams, FACET_KEYS);
   const updates = await getAzureUpdateSummaries();
+  const fetchedAt = getAzureUpdateSummaries.fetchedAt();
   const result = queryList(updates, params, listConfig);
 
   return (
@@ -52,6 +54,13 @@ export default async function AzureUpdatesEmbeddedPage({ searchParams }: AzureUp
       basePath={BASE_PATH}
       params={params}
       result={result}
+      sourceNote={
+        <SourceNote
+          source="Azure Updates (Release Communications API)"
+          href="https://azure.microsoft.com/updates"
+          fetchedAt={fetchedAt}
+        />
+      }
       renderItem={update => (
         <li key={update.id} className="min-w-0">
           <AzureUpdateCard update={update} />

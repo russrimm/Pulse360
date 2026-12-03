@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { RELEASE_PLANNER_RETIRED_NOTE } from '@/lib/roadmap-source';
 
 interface HubCard {
   href: string;
@@ -47,6 +48,7 @@ export default function ReleasePlansHubPage() {
         <header className="mb-10 md:mb-12 max-w-2xl">
           <h1 className="type-h1 text-ink">Release Plans</h1>
           <p className="type-body mt-3 text-ink-muted">Central hub for roadmap browsing and future feature insights, including Dynamics 365 and Power Platform on the AI at Work roadmap.</p>
+          <p className="type-body-sm mt-3 text-ink-muted" data-testid="release-planner-retired-note">{RELEASE_PLANNER_RETIRED_NOTE}</p>
         </header>
         <section aria-labelledby="release-plans-hub-heading" className="flex-1 w-full flex flex-col items-center">
           <h2 id="release-plans-hub-heading" className="sr-only">Release Plans navigation cards</h2>

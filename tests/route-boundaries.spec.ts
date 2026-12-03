@@ -28,9 +28,38 @@ test.describe('legacy Dynamics 365 / Power Platform release plan routes', () => 
     });
   }
 
-  test('legacy release plan detail URLs redirect to the AI at Work roadmap', async ({ request }) => {
+  test('legacy release plan detail URLs redirect to the AI at Work roadmap', async ({
+    request,
+  }) => {
     const response = await request.get('/release-plan/some-old-guid', { maxRedirects: 0 });
     expect(response.status()).toBe(308);
     expect(response.headers().location).toContain('/release-plans/m365');
+  });
+});
+
+test.describe('retired Release Planner source', () => {
+  test('the hub explains the retirement', async ({ page }) => {
+    await page.goto('/release-plans');
+    await expect(page.getByTestId('release-planner-retired-note')).toContainText(
+      'releaseplans.microsoft.com'
+    );
+  });
+
+  test('the AI at Work roadmap names its source', async ({ page }) => {
+    await page.goto('/release-plans/m365');
+    await expect(page.getByTestId('source-note')).toContainText('AI at Work roadmap');
+  });
+
+  test('the Copilot Studio feed is JSON from the roadmap, never scraped HTML', async ({
+    request,
+  }) => {
+    const response = await request.get('/api/copilot-studio-news');
+    expect([200, 502]).toContain(response.status());
+    expect(response.headers()['content-type']).toContain('application/json');
+    if (response.status() === 200) {
+      const items = (await response.json()) as { link: string }[];
+      expect(items.length).toBeGreaterThan(0);
+      expect(items.every(item => item.link.startsWith('https://www.microsoft.com/'))).toBe(true);
+    }
   });
 });

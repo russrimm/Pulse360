@@ -1,7 +1,14 @@
 import { M365UpdateCard } from '@/components/M365UpdateCard';
+import { SourceNote } from '@/components/SourceNote';
 import { UpdatesExplorer } from '@/components/UpdatesExplorer';
 import { parseListParams, queryList, type ListQueryConfig } from '@/lib/list-query';
 import { getRoadmapFamilies } from '@/lib/roadmap-families';
+import {
+  RELEASE_PLANNER_RETIRED_NOTE,
+  ROADMAP_SOURCE_LABEL,
+  ROADMAP_UNAVAILABLE_MESSAGE,
+  ROADMAP_URL,
+} from '@/lib/roadmap-source';
 import type { M365Update } from '@/lib/types';
 import { getM365UpdateSummaries } from '@/lib/update-summaries';
 
@@ -37,6 +44,7 @@ interface M365UpdatesPageProps {
 export default async function M365UpdatesEmbeddedPage({ searchParams }: M365UpdatesPageProps) {
   const params = parseListParams(await searchParams, FACET_KEYS);
   const updates = await getM365UpdateSummaries();
+  const fetchedAt = getM365UpdateSummaries.fetchedAt();
   const result = queryList(updates, params, listConfig);
 
   return (
@@ -46,6 +54,12 @@ export default async function M365UpdatesEmbeddedPage({ searchParams }: M365Upda
       basePath={BASE_PATH}
       params={params}
       result={result}
+      unavailableMessage={ROADMAP_UNAVAILABLE_MESSAGE}
+      sourceNote={
+        <SourceNote source={ROADMAP_SOURCE_LABEL} href={ROADMAP_URL} fetchedAt={fetchedAt}>
+          {RELEASE_PLANNER_RETIRED_NOTE}
+        </SourceNote>
+      }
       renderItem={update => (
         <li key={update.id} className="min-w-0">
           <M365UpdateCard update={update} />
