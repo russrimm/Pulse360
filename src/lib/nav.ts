@@ -63,6 +63,13 @@ export const NAV_ITEMS: NavItem[] = [
     icon: image('/icons/m365.svg'),
   },
   {
+    name: 'Azure Health',
+    fullName: 'Azure Service Health',
+    href: '/azure-service-health',
+    matches: ['/azure-service-health'],
+    icon: image('/icons/Azure.svg'),
+  },
+  {
     name: 'Release Plans',
     fullName: 'Release Plans',
     href: '/release-plans',

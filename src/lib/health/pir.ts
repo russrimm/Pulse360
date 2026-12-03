@@ -9,6 +9,7 @@
  * It is free of Next.js and the database so it can be unit tested.
  */
 import { DIRECT_GRAPH_BASE_URL, getGraphConfig, getGraphToken } from '../graph-token';
+import { readBodyCapped } from './http';
 
 /** Service Health issue IDs look like "MO248163" or "EX123456". */
 const PIR_ISSUE_ID_PATTERN = /^[A-Za-z]{2,4}\d{3,10}$/;
@@ -84,30 +85,6 @@ export interface FetchIncidentReportOptions {
   maxBytes?: number;
 }
 
-async function readCapped(response: Response, maxBytes: number): Promise<Uint8Array | null> {
-  const declared = Number(response.headers.get('content-length'));
-  if (Number.isFinite(declared) && declared > maxBytes) return null;
-  if (!response.body) {
-    const whole = new Uint8Array(await response.arrayBuffer());
-    return whole.length > maxBytes ? null : whole;
-  }
-
-  const reader = response.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let received = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    received += value.length;
-    if (received > maxBytes) {
-      await reader.cancel().catch(() => undefined);
-      return null;
-    }
-    chunks.push(value);
-  }
-  return Buffer.concat(chunks);
-}
-
 /**
  * Fetch the PIR document for an issue. The bearer token is only ever sent to
  * graph.microsoft.com: this ignores any API Management gateway configured for
@@ -157,7 +134,7 @@ export async function fetchIncidentReport(
   if (!response.ok) return { kind: 'unavailable' };
 
   try {
-    const bytes = await readCapped(response, maxBytes);
+    const bytes = await readBodyCapped(response, maxBytes);
     if (!bytes) return { kind: 'too-large' };
     return bytes.length === 0 ? { kind: 'not-found' } : { kind: 'ok', bytes };
   } catch {

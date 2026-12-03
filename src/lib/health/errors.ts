@@ -79,6 +79,54 @@ export function describeHealthError(kind: HealthErrorKind): HealthErrorCopy {
   }
 }
 
+/** Same failure kinds, with Azure Resource Manager wording. */
+export function describeAzureHealthError(kind: HealthErrorKind): HealthErrorCopy {
+  switch (kind) {
+    case 'not-configured':
+      return {
+        title: 'Azure Service Health is not configured',
+        body: 'Set AZURE_CLIENT_ID, AZURE_TENANT_ID and AZURE_CLIENT_SECRET, or enable a managed identity (AZURE_USE_MANAGED_IDENTITY=true), then restart. Grant that identity the Azure Reader role on each subscription to show. See .env.example.',
+        tone: 'neutral',
+        showRetry: false,
+      };
+    case 'forbidden':
+      return {
+        title: 'Azure denied access to Service Health',
+        body: 'The app identity needs the Azure RBAC Reader role on the subscription (role assignments can take a few minutes to apply). A Microsoft Graph permission is not enough.',
+        tone: 'warn',
+        showRetry: true,
+      };
+    case 'throttled':
+      return {
+        title: 'Azure Resource Manager is throttling requests',
+        body: 'Azure Service Health requests are being rate limited. Wait a minute and try again.',
+        tone: 'warn',
+        showRetry: true,
+      };
+    case 'quota':
+      return {
+        title: 'The daily Azure Service Health refresh limit was reached',
+        body: 'To protect Azure Resource Manager from throttling, live refreshes are capped per day. The limit resets at 00:00 UTC.',
+        tone: 'warn',
+        showRetry: false,
+      };
+    case 'not-found':
+      return {
+        title: 'That Azure subscription or event could not be found',
+        body: 'It may not exist, or the app identity cannot read it.',
+        tone: 'neutral',
+        showRetry: false,
+      };
+    case 'unavailable':
+      return {
+        title: 'Azure Service Health is temporarily unavailable',
+        body: 'We could not reach Azure Resource Manager. Current status is unknown until it responds. Try again in a few moments.',
+        tone: 'warn',
+        showRetry: true,
+      };
+  }
+}
+
 export function toHealthError(error: unknown): HealthError {
   return error instanceof HealthError
     ? error

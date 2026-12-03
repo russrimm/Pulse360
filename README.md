@@ -51,7 +51,8 @@ Pulse 360° pulls signals from the official Microsoft update channels and render
 
 - **Microsoft 365 Message Center** — live tenant messages via Microsoft Graph (`/admin/serviceAnnouncement/messages`)
 - **Weekly Customer Briefing** — a Power Platform / Copilot Studio briefing built from Message Center (action-needed first), with an editable draft, Outlook-safe email HTML, and a one-click 7-day digest export (CSV, Markdown, JSON)
-- **Microsoft 365 Service Health** — tenant service status, incidents, and advisories via Microsoft Graph (`/admin/serviceAnnouncement/healthOverviews` and `/issues`)
+- **Microsoft 365 Service Health** — tenant service status, incidents, and advisories via Microsoft Graph (`/admin/serviceAnnouncement/healthOverviews` and `/issues`), with a Post-incident reviews section and download links for resolved issues that have one
+- **Azure Service Health** — Azure Resource Health events, emerging issues, resource availability, and impacted resources for a chosen subscription via the Azure Resource Manager REST API (`/azure-service-health`)
 - **MSRC Security Updates** — official CVRF data from `api.msrc.microsoft.com`, with month picker, per-CVE cards, KB articles, downloads, weakness (CWE) info, and revision history
 - **Release Plans** — the AI at Work roadmap (formerly the Microsoft 365 roadmap; now includes Dynamics 365, Power Platform, and Dataverse), Azure, and Fabric release planners
 - **Fabric & Power Platform Roadmap** — grouped by product, collapsible, drill-through detail pages
@@ -511,6 +512,8 @@ AZURE_CLIENT_SECRET=replace_with_real_secret_value
 | `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `AUTH_AZURE_AD_CLIENT_ID`, `AUTH_AZURE_AD_CLIENT_SECRET`, `AUTH_AZURE_AD_TENANT_ID` | Recommended for production. Enables single-tenant sign-in and protects Message Center list/detail routes. Use an interactive app registration separate from the Graph daemon credentials. |
 | `MESSAGE_CENTER_PUBLIC`                                                                                                | Optional override. `true` allows anonymous access even when sign-in is configured. `false` blocks anonymous access (routes fail closed when sign-in is unconfigured). Unset defers to whether sign-in is configured.              |
 | `SERVICE_HEALTH_PUBLIC`                                                                                                | Same semantics as `MESSAGE_CENTER_PUBLIC`, applied to `/service-health` and `/api/service-health/m365`.                                                                                  |
+| `AZURE_HEALTH_SUBSCRIPTION_IDS` | Optional comma-separated subscription GUIDs for Azure Service Health. When set it is an allowlist (only these subscriptions can be shown, and only if the app identity can also read them) and the first match is the default selection. |
+| `AZURE_USE_MANAGED_IDENTITY`, `AZURE_MANAGED_IDENTITY_CLIENT_ID` | Optional. Use an Azure managed identity instead of a client secret for Azure Resource Manager (`true` to opt in; the client ID selects a user-assigned identity). An App Service managed identity is also detected automatically when no client secret is configured. |
 
 ### Creating the Microsoft Entra app registration
 
@@ -529,6 +532,16 @@ For production, create a second, single-tenant Entra app registration for intera
 Message Center contains tenant-specific administrator communications. When interactive sign-in is not configured there is no way for a caller to authenticate, so the routes are served openly. To restrict them, either configure the interactive Entra app registration above (anonymous callers are then redirected to sign in) or set `MESSAGE_CENTER_PUBLIC=false` to fail closed. Setting `MESSAGE_CENTER_PUBLIC=true` keeps the routes anonymous even after sign-in is configured.
 
 You should now be able to start the app and load `/message-center` with live tenant messages.
+
+### Azure Service Health (Azure Resource Manager)
+
+`/azure-service-health` reads Azure Resource Health through the Azure Resource Manager REST API (`https://management.azure.com`) with an **app-only** token for `https://management.azure.com/.default`. It shows the Service Health events, tenant emerging issues, resource availability statuses, and impacted resources of one subscription at a time.
+
+- **Authorization is Azure RBAC, not Graph.** Assign the Azure **Reader** role to the same app registration (or to the managed identity) on each subscription you want to show: **Subscription → Access control (IAM) → Add role assignment → Reader → select the service principal**. Role assignments can take a few minutes to apply. Without the role the page shows "Azure denied access to Service Health" or, when no subscription is readable, "No Azure subscriptions to show".
+- **Credentials.** The shared `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, and `AZURE_CLIENT_SECRET` are reused. When deployed on Azure, prefer a managed identity: enable a system-assigned identity on the app (App Service is detected automatically) or set `AZURE_USE_MANAGED_IDENTITY=true` (plus `AZURE_MANAGED_IDENTITY_CLIENT_ID` for a user-assigned identity) and no secret is needed.
+- **Subscription selection.** The page lists the subscriptions the identity can read, intersected with `AZURE_HEALTH_SUBSCRIPTION_IDS` when it is set. The viewer's choice is stored in an HttpOnly cookie, and a client-supplied subscription ID is never trusted: it must be a GUID, be on the allowlist, and appear in the subscription list returned by Azure, every time it is used. With a single readable subscription (or a configured default) nothing needs to be chosen.
+- **Access gate.** Both Azure and Microsoft 365 Service Health use `SERVICE_HEALTH_PUBLIC` and the same sign-in rules as Message Center.
+- **Not verified live in CI.** Unit tests cover token acquisition, subscription access, ARM normalization, and the ARM client with a mocked `fetch`; the Playwright spec asserts page and API invariants but cannot intercept the server-side ARM calls.
 
 ### Database (Prisma)
 
@@ -593,7 +606,8 @@ Pulse 360 uses Postgres via Prisma to **cache Microsoft Graph Message Center upd
 | `/message/[id]`                  | Message detail                                                    |
 | `/briefing`                      | Weekly Customer Briefing (`?week=YYYY-MM-DD&scope=both\|power-platform\|copilot-studio`) |
 | `/service-health`                | M365 Service Health: service status, incidents and advisories     |
-| `/service-health/[id]`           | Service health issue detail with Microsoft's update posts         |
+| `/service-health/[id]`           | Service health issue detail with Microsoft's update posts and post-incident review download |
+| `/azure-service-health`         | Azure Service Health: events, emerging issues, resource availability, impacted resources |
 | `/m365-updates`                  | Legacy path — redirects to `/release-plans/m365`                  |
 | `/m365-update/[id]`              | AI at Work roadmap item detail                                    |
 | `/azure-updates`                 | Legacy path — redirects to `/release-plans/azure`                 |
@@ -639,6 +653,11 @@ All routes are under `/api/*`. The protected sync endpoint performs the only mut
 | `/api/messages`                                                                                      | Authenticated Message Center list; returns `503` when configuration or upstream data is unavailable              |
 | `/api/health`                                                                                        | Uncached application readiness and Message Center sync status                                                    |
 | `/api/service-health/m365`                                                                           | Tenant-gated JSON snapshot of M365 Service Health (cached ~60 s); `502` when Graph denies access (`ServiceHealth.Read.All`), `429` when throttled |
+| `/api/service-health/m365/incident-report?id=XX123456` | Tenant-gated relay of a Microsoft 365 post-incident review (Word or PDF). Validates the issue ID, sends the app token only to `graph.microsoft.com`, caps the size, rate limits, and forces a download with `nosniff` unless the payload is a real PDF |
+| `/api/service-health/azure` | Tenant-gated JSON snapshot of Azure Service Health for one subscription (`?subscription=<guid>`, checked against the readable subscriptions; cached ~120 s) |
+| `/api/service-health/azure/subscriptions` | Tenant-gated list of selectable Azure subscriptions and the current selection |
+| `/api/service-health/azure/impacted-resources?subscription=<guid>&event=<id>` | Tenant-gated impacted resources for one Azure event |
+| `POST /api/service-health/azure/selection` | Same-origin form post that validates a subscription and stores it in an HttpOnly cookie |
 | `/api/cron/sync-messages`                                                                            | Bearer-protected Message Center synchronization                                                                  |
 | `/api/briefing/digest?days=7&format=csv\|json\|md`                                                    | Message Center digest of Power Platform and Copilot Studio posts (`days` 1–90). Same access gate as `/api/messages`; CSV cells that start with `=`, `+`, `-`, or `@` are prefixed with `'` to block formula injection |
 | `/api/cron/briefing-snapshot`                                                                        | Bearer-protected Monday job that upserts the week's briefing items per product into `BriefingSnapshot` (`?week=YYYY-MM-DD` Monday to re-run a week) |
@@ -918,6 +937,12 @@ The Graph token request failed silently. Check the Vercel logs. Common causes:
 - Admin consent for `ServiceMessage.Read.All` was never granted.
 - Admin consent for `ServiceHealth.Read.All` was never granted (Service Health shows "Microsoft Graph denied access to Service Health").
 - Wrong tenant ID.
+
+**Azure Service Health says access is denied or shows no subscriptions.**
+The app identity needs the Azure **Reader** role on the subscription (Azure RBAC, separate from Graph permissions), and role assignments can take a few minutes. If `AZURE_HEALTH_SUBSCRIPTION_IDS` is set, it must list the subscription too.
+
+**A post-incident review link downloads nothing or returns 502.**
+The link needs `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, and `AZURE_CLIENT_SECRET` (the review is always fetched directly from `graph.microsoft.com`, even behind API Management) and the `ServiceHealth.Read.All` permission.
 
 **MSRC page shows "Failed to fetch CVEs for month".**
 The MSRC API occasionally rate-limits or 502s. Refresh; the route surfaces the upstream status.

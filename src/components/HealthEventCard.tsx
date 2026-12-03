@@ -13,14 +13,20 @@ const ACCENTS: Record<HealthEvent['severity'], SurfaceTone> = {
   informational: 'info',
 };
 
-export function HealthEventCard({ event }: { event: HealthEvent }) {
+interface HealthEventCardProps {
+  event: HealthEvent;
+  /** Where the card links. Defaults to the Microsoft 365 issue page. */
+  href?: string;
+}
+
+export function HealthEventCard({ event, href }: HealthEventCardProps) {
   const accent = event.isActive ? ACCENTS[event.severity] : 'ok';
   const pirHref = event.hasPostIncidentReview ? incidentReportHref(event.id) : null;
 
   return (
     <li data-health-event-id={event.id} className="flex min-w-0 flex-col gap-1.5">
       <Link
-        href={`/service-health/${encodeURIComponent(event.id)}`}
+        href={href ?? `/service-health/${encodeURIComponent(event.id)}`}
         className="group block min-w-0 flex-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         <SurfaceCard interactive accent={accent} className="gap-2.5">

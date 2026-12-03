@@ -17,6 +17,23 @@ const optionalString = z.preprocess(blankToUndefined, z.string().trim().optional
 const optionalUuid = z.preprocess(blankToUndefined, z.guid().optional());
 const optionalSecret = z.preprocess(blankToUndefined, z.string().min(16).optional());
 
+// Comma- or whitespace-separated subscription GUIDs.
+const optionalGuidList = z.preprocess(
+  blankToUndefined,
+  z
+    .string()
+    .trim()
+    .refine(
+      value =>
+        value
+          .split(/[\s,]+/)
+          .filter(Boolean)
+          .every(part => z.guid().safeParse(part).success),
+      { message: 'must be a comma-separated list of subscription GUIDs' }
+    )
+    .optional()
+);
+
 // AZURE_API_URL may be a bare hostname; graph-token.ts adds the https:// prefix.
 const optionalApiUrl = z.preprocess(
   blankToUndefined,
@@ -66,6 +83,10 @@ const envSchema = z.object({
   CRON_SECRET: optionalSecret,
   // Parsed leniently by parseTenantPublicMode; same semantics as MESSAGE_CENTER_PUBLIC.
   SERVICE_HEALTH_PUBLIC: optionalString,
+  // Azure Service Health (Azure Resource Manager). Reader role required.
+  AZURE_USE_MANAGED_IDENTITY: optionalString,
+  AZURE_MANAGED_IDENTITY_CLIENT_ID: optionalUuid,
+  AZURE_HEALTH_SUBSCRIPTION_IDS: optionalGuidList,
 });
 
 export type Env = z.infer<typeof envSchema>;

@@ -1,9 +1,15 @@
 import Link from 'next/link';
-import { describeHealthError, type HealthErrorKind } from '@/lib/health/errors';
+import {
+  describeAzureHealthError,
+  describeHealthError,
+  type HealthErrorKind,
+} from '@/lib/health/errors';
 
 interface ServiceHealthStatusPanelProps {
   kind: HealthErrorKind;
   retryHref?: string;
+  /** Which provider's wording to use. Defaults to Microsoft 365. */
+  provider?: 'm365' | 'azure';
 }
 
 /**
@@ -13,8 +19,9 @@ interface ServiceHealthStatusPanelProps {
 export function ServiceHealthStatusPanel({
   kind,
   retryHref = '/service-health',
+  provider = 'm365',
 }: ServiceHealthStatusPanelProps) {
-  const copy = describeHealthError(kind);
+  const copy = provider === 'azure' ? describeAzureHealthError(kind) : describeHealthError(kind);
   const toneClass =
     copy.tone === 'warn'
       ? 'border-warn/30 bg-warn-soft text-warn-ink'
