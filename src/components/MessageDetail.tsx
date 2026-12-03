@@ -8,6 +8,7 @@ import { ImageModal } from './ImageModal';
 import Image from 'next/image';
 import { LoadingSpinner } from './LoadingSpinner';
 import { SafeHtml } from '@/components/SafeHtml';
+import { AiInsights } from './AiInsights';
 
 // Map of service names to their icon paths
 const serviceIcons: Record<string, string> = {
@@ -192,6 +193,7 @@ export function MessageDetail({ message }: MessageDetailProps) {
           )}
         </div>
         {/* Platforms */}
+        <AiInsights source="messagecenter" id={message.id} className="px-6 pb-3" />
         {platformDetails && (
           <div className="px-6 pb-2">
             <div className="flex flex-wrap gap-2 items-center">

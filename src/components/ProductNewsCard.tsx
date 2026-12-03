@@ -7,6 +7,7 @@ import { getFeedTimestamp } from '@/lib/feed/normalize';
 import { normalizeFeedText } from '@/lib/feed/text';
 import { SurfaceCard } from './SurfaceCard';
 import { MetaRow } from './MetaRow';
+import { AiInsights } from './AiInsights';
 
 interface ProductNewsCardProps {
   news: ProductNews;
@@ -93,6 +94,16 @@ export function ProductNewsCard({ news, productIcon }: ProductNewsCardProps) {
 
       {description ? (
         <p className="type-body-sm line-clamp-4 break-words text-ink-muted">{description}</p>
+      ) : null}
+
+      {description ? (
+        <AiInsights
+          source="productnews"
+          id={news.id || news.link || headline}
+          title={headline}
+          text={description}
+          published={news.publishDate}
+        />
       ) : null}
 
       {hasLink ? (

@@ -87,6 +87,22 @@ const envSchema = z.object({
   AZURE_USE_MANAGED_IDENTITY: optionalString,
   AZURE_MANAGED_IDENTITY_CLIENT_ID: optionalUuid,
   AZURE_HEALTH_SUBSCRIPTION_IDS: optionalGuidList,
+  // Optional AI Insights. Provider precedence: Azure OpenAI, OpenAI, GitHub Models.
+  // Host and shape rules beyond "is a URL" live in src/lib/ai/provider.ts.
+  AZURE_OPENAI_ENDPOINT: optionalHttpUrl,
+  AZURE_OPENAI_API_KEY: optionalString,
+  AZURE_OPENAI_DEPLOYMENT: optionalString,
+  AZURE_OPENAI_API_VERSION: optionalString,
+  OPENAI_API_KEY: optionalString,
+  OPENAI_MODEL: optionalString,
+  OPENAI_BASE_URL: optionalHttpUrl,
+  GITHUB_MODELS_TOKEN: optionalString,
+  GITHUB_TOKEN: optionalString,
+  GITHUB_MODEL: optionalString,
+  // Parsed leniently by src/lib/ai/config.ts.
+  AI_DAILY_LIMIT: optionalString,
+  // Parsed leniently by parseTenantPublicMode; gates the AI routes for public-source items.
+  AI_INSIGHTS_PUBLIC: optionalString,
 });
 
 export type Env = z.infer<typeof envSchema>;

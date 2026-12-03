@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { RELEASE_PLANNER_RETIRED_NOTE } from '@/lib/roadmap-source';
+import { AiInsights } from '@/components/AiInsights';
 
 interface HubCard {
   href: string;
@@ -83,6 +84,12 @@ export default function ReleasePlansHubPage() {
             ))}
           </div>
         </section>
+        <AiInsights
+          mode="digest"
+          source="releaseplans"
+          heading="Top 5 release plan changes this week"
+          className="mt-10 w-full max-w-3xl text-left"
+        />
       </div>
     </div>
   );
