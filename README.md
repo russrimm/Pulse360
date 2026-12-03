@@ -26,6 +26,7 @@ _The Pulse 360° landing dashboard. More captures in [Screenshots](#screenshots)
 - [Configuration](#configuration)
   - [Required environment variables](#required-environment-variables)
   - [Optional environment variables](#optional-environment-variables)
+  - [Guided Report](#guided-report)
   - [Optional: AI Insights](#optional-ai-insights)
   - [Creating the Microsoft Entra app registration](#creating-the-microsoft-entra-app-registration)
   - [Database (Prisma)](#database-prisma)
@@ -52,6 +53,7 @@ Pulse 360° pulls signals from the official Microsoft update channels and render
 
 - **Microsoft 365 Message Center** — live tenant messages via Microsoft Graph (`/admin/serviceAnnouncement/messages`)
 - **Weekly Customer Briefing** — a Power Platform / Copilot Studio briefing built from Message Center (action-needed first), with an editable draft, Outlook-safe email HTML, and a one-click 7-day digest export (CSV, Markdown, JSON)
+- **Guided Report** — a three-step wizard (`/guided-report`) that combines Message Center, Microsoft 365 updates, release plans, Azure updates, Service Health (with post-incident review links), MSRC security updates, and product news for a date range and product filters, then exports PowerPoint (`.pptx`), Word-friendly HTML, CSV, or Markdown. See [Guided Report](#guided-report)
 - **Microsoft 365 Service Health** — tenant service status, incidents, and advisories via Microsoft Graph (`/admin/serviceAnnouncement/healthOverviews` and `/issues`), with a Post-incident reviews section and download links for resolved issues that have one
 - **Azure Service Health** — Azure Resource Health events, emerging issues, resource availability, and impacted resources for a chosen subscription via the Azure Resource Manager REST API (`/azure-service-health`)
 - **MSRC Security Updates** — official CVRF data from `api.msrc.microsoft.com`, with month picker, per-CVE cards, KB articles, downloads, weakness (CWE) info, and revision history
@@ -522,6 +524,23 @@ AZURE_CLIENT_SECRET=replace_with_real_secret_value
 | `AI_DAILY_LIMIT`                                                                                                       | Maximum model calls per UTC day across all AI routes. Default `200`, maximum `100000`. Cache hits do not count.                                                                          |
 | `AI_INSIGHTS_PUBLIC`                                                                                                   | Same semantics as `MESSAGE_CENTER_PUBLIC`, applied to AI routes for public sources (Azure, AI at Work roadmap, Fabric, Product News, release-plan digest). Message Center and Service Health AI use their own flags. |
 
+### Guided Report
+
+`/guided-report` is a server-rendered wizard with no client state: every choice lives in the URL, so a report can be bookmarked or shared, and every step is a plain GET form that works with the keyboard.
+
+1. **Sources.** Message Center, Microsoft 365 updates, Release plans (preview and general availability milestones from the AI at Work roadmap; Release Planner is retired and unused), Azure updates, Service Health, Security updates (MSRC monthly release notes), and Product news (twelve Microsoft blogs).
+2. **Dates and filters.** An inclusive UTC date range (default last 30 days, maximum 366 days, quick ranges included) and a product/area filter whose options come from the data in that range.
+3. **Preview and export.** One section per source with an explicit state: results, empty, loading, sign-in required, not configured, or unavailable. Downloads: PowerPoint (`.pptx`, built on the server with the `pptxgenjs` package), Word-friendly HTML, CSV, and Markdown.
+
+Design notes:
+
+- **Server loaders only.** Sources reuse the existing server data layers (`getMessageCenterAccess`, `fetchBriefingSources`, the cached M365 and Azure update summaries, `getM365Health`, and the Microsoft feed fetcher); the browser never re-fetches. Product news feeds and the MSRC updates list have no shared loader, so `src/lib/reports/sources.server.ts` reads them directly (keep its feed list in sync with the `/api/*-news` routes).
+- **Tenant data is gated.** Message Center and Service Health run behind `getTenantAccess` (`MESSAGE_CENTER_PUBLIC`, `SERVICE_HEALTH_PUBLIC`). A signed-out or unconfigured caller never reaches the loader; the section says why instead.
+- **Bounded.** Each source keeps up to 200 items, each loader has a 20 second timeout, the PowerPoint deck shows up to 48 rows per source (CSV carries the full capped list), the date range and filter count are capped, and the export route rate limits bursts.
+- **Escaped at the boundary.** Loaders reduce feed HTML to plain text and cap its length. HTML export escapes every value, Markdown escapes table syntax and HTML, CSV prefixes cells that start with `=`, `+`, `-`, `@`, tab, or carriage return, PowerPoint text is plain, and only `https` links (or site paths resolved against the request origin) are emitted.
+- **Service Health covers the last 30 days only** (the Graph window the app already loads); the report says so when the range reaches further back. Azure Service Health is subscription-scoped and is not a report source.
+- **Optional AI.** When AI Insights is configured, step 3 shows the Message Center "top 5 this week" digest through the shared `AiInsights` slot. It is not part of the exports.
+
 ### Optional: AI Insights
 
 AI Insights adds plain-language impact summaries to individual items and a "top 5 most impactful changes this week" digest. It is **off by default**: with no provider configured, `/api/ai/status` reports `{ "enabled": false }`, the AI routes return `503`, and no AI control is rendered anywhere.
@@ -622,6 +641,7 @@ Pulse 360 uses Postgres via Prisma to **cache Microsoft Graph Message Center upd
 | `/message-center`                | M365 Message Center list (search, filter, badges, impact pills)   |
 | `/message/[id]`                  | Message detail                                                    |
 | `/briefing`                      | Weekly Customer Briefing (`?week=YYYY-MM-DD&scope=both\|power-platform\|copilot-studio`) |
+| `/guided-report`                 | Guided Report wizard (`?step=1\|2\|3&sources=a,b&from=YYYY-MM-DD&to=YYYY-MM-DD&product=X`) |
 | `/service-health`                | M365 Service Health: service status, incidents and advisories     |
 | `/service-health/[id]`           | Service health issue detail with Microsoft's update posts and post-incident review download |
 | `/azure-service-health`         | Azure Service Health: events, emerging issues, resource availability, impacted resources |
@@ -678,6 +698,7 @@ All routes are under `/api/*`. The protected sync endpoint performs the only mut
 | `/api/cron/sync-messages`                                                                            | Bearer-protected Message Center synchronization                                                                  |
 | `/api/briefing/digest?days=7&format=csv\|json\|md`                                                    | Message Center digest of Power Platform and Copilot Studio posts (`days` 1–90). Same access gate as `/api/messages`; CSV cells that start with `=`, `+`, `-`, or `@` are prefixed with `'` to block formula injection |
 | `/api/cron/briefing-snapshot`                                                                        | Bearer-protected Monday job that upserts the week's briefing items per product into `BriefingSnapshot` (`?week=YYYY-MM-DD` Monday to re-run a week) |
+| `/api/reports/export?format=pptx\|html\|csv\|md&sources=…&from=…&to=…&product=…`                    | Guided Report download built by the same server loaders as the wizard preview. Tenant sources are gated per source (a denied source is reported in the file, never loaded); validates every parameter (`400`), limits bursts (`429`), is `no-store`, and serves attachments with `nosniff` and a sandboxing CSP |
 | `/api/ai/status`                                                                                     | `{ enabled, provider }` for optional AI Insights; never returns keys or endpoints                                |
 | `/api/ai/summarize` (POST)                                                                           | Plain-language summaries for up to 10 items (`{ source, ids }`, or `{ source, items }` for Fabric and Product News). Gated per source; `503` when no provider is configured, `429` at the daily limit |
 | `/api/ai/impact-digest?source=messagecenter\|releaseplans&limit=5`                                  | Top N most impactful changes in the last 7 days; same gating and errors as `/api/ai/summarize`                   |
