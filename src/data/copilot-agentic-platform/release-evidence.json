@@ -1,0 +1,799 @@
+{
+  "releasesChecked": "2026-12-02",
+  "previewChecked": "2026-12-02",
+  "sources": {
+    "github": {
+      "title": "GitHub Changelog",
+      "url": "https://blog.github.com/changelog/",
+      "scope": "GitHub-wide announcements; match the app, CLI, IDE, or feature explicitly."
+    },
+    "m365": {
+      "title": "Microsoft 365 Copilot release notes",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes",
+      "scope": "Released features by platform, with gradual tenant deployment; not every catalog label has an exact match."
+    },
+    "studio": {
+      "title": "What's new in Copilot Studio",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new",
+      "scope": "Monthly feature releases. Harness-specific previews do not change the status of the whole product."
+    },
+    "foundry": {
+      "title": "What's new in Microsoft Foundry",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/whats-new-foundry",
+      "scope": "Documentation and product updates; the retrieved page highlights August 2026, not an exhaustive current launch ledger."
+    },
+    "fabric": {
+      "title": "What's new in Microsoft Fabric",
+      "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/whats-new",
+      "scope": "Feature-level preview and GA updates. A preview enhancement does not make the entire Fabric product a preview."
+    },
+    "power": {
+      "title": "Power Platform and Dynamics 365 released versions",
+      "url": "https://learn.microsoft.com/en-us/power-platform/released-versions/",
+      "scope": "Release-note directory, not lifecycle proof for every business agent or governance capability."
+    },
+    "apps": {
+      "title": "Power Apps released versions",
+      "url": "https://learn.microsoft.com/en-us/power-platform/released-versions/powerapps",
+      "scope": "Version availability varies by region and component; preview-region builds are not whole-product preview status."
+    },
+    "automate": {
+      "title": "Power Automate released versions",
+      "url": "https://learn.microsoft.com/en-us/power-platform/released-versions/power-automate",
+      "scope": "Retrieved history ends in August 2025; useful as an official release-note link, not current lifecycle confirmation."
+    },
+    "security": {
+      "title": "What's new in Microsoft Security Copilot",
+      "url": "https://learn.microsoft.com/en-us/copilot/security/whats-new-copilot-security",
+      "scope": "Retrieved page ends in April 2026. Individual agents have separate preview and GA milestones."
+    },
+    "sre": {
+      "title": "What's new in Azure SRE Agent in the GA release",
+      "url": "https://techcommunity.microsoft.com/blog/appsonazureblog/whats-new-in-azure-sre-agent-in-the-ga-release/4500779",
+      "scope": "March 10, 2026 GA release highlights, not a continuously updated changelog."
+    }
+  },
+  "familyReleaseSources": {
+    "f-github-copilot": [
+      "github"
+    ],
+    "f-microsoft-copilot-app-and-core-experiences": [
+      "m365"
+    ],
+    "f-copilot-in-the-microsoft-365-apps": [
+      "m365"
+    ],
+    "f-microsoft-prebuilt-agents": [
+      "m365"
+    ],
+    "f-extend-microsoft-365-copilot": [
+      "m365"
+    ],
+    "f-microsoft-copilot-studio": [
+      "studio"
+    ],
+    "f-power-platform-and-copilot-studio-governance": [
+      "studio",
+      "power"
+    ],
+    "f-power-platform-and-copilot-studio-data-controls": [
+      "studio",
+      "power"
+    ],
+    "f-microsoft-foundry": [
+      "foundry"
+    ],
+    "f-microsoft-fabric": [
+      "fabric"
+    ],
+    "f-microsoft-fabric-and-onelake-governance": [
+      "fabric"
+    ],
+    "f-dynamics-365-and-business-agents": [
+      "power"
+    ],
+    "f-power-platform": [
+      "power"
+    ]
+  },
+  "productReleaseSources": {
+    "p-azure-sre-agent": [
+      "sre"
+    ],
+    "p-power-apps": [
+      "apps"
+    ],
+    "p-power-automate": [
+      "automate"
+    ],
+    "p-microsoft-security-copilot-and-its-agents": [
+      "security"
+    ]
+  },
+  "reviews": {
+    "p-azure-sre-agent": {
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "status": "ga",
+      "published": "2026-03-10",
+      "title": "Announcing general availability for the Azure SRE Agent",
+      "url": "https://techcommunity.microsoft.com/blog/appsonazureblog/announcing-general-availability-for-the-azure-sre-agent/4500682",
+      "scope": "The Azure SRE Agent service, not just an integration. The announcement was updated April 10, 2026. Azure Updates record 558321 independently reports Launched with a March 2026 GA month; newer integration previews do not reverse service GA."
+    },
+    "p-github-copilot-app-desktop": {
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "status": "ga",
+      "published": "2026-06-17",
+      "title": "GitHub Copilot app generally available",
+      "url": "https://blog.github.com/changelog/2026-06-17-github-copilot-app-generally-available/",
+      "scope": "The desktop app on macOS, Windows, and Linux. Preview features below retain their own lifecycle; they do not make the whole app a preview.",
+      "changes": [
+        {
+          "published": "2026-11-18",
+          "title": "Eight more connectors (public preview)",
+          "url": "https://blog.github.com/changelog/2026-11-18-connect-supabase-box-calendly-and-more-to-copilot/",
+          "summary": "Box, Buildkite, Calendly, ClickUp, Mixpanel, Supabase, Webflow, and Wix join the connector catalog. Business and Enterprise access requires admin preview policy and applicable allowlist approval."
+        },
+        {
+          "published": "2026-11-18",
+          "title": "Team plugin defaults (GA)",
+          "url": "https://blog.github.com/changelog/2026-11-18-customize-github-copilot-for-your-team/",
+          "summary": "Business and Enterprise teams can share default plugins with direct members in the app, VS Code, and CLI. Enterprise and organization policies still take precedence."
+        },
+        {
+          "published": "2026-11-17",
+          "title": "Copilot app: Microsoft Ignite releases",
+          "url": "https://blog.github.com/changelog/2026-11-17-github-copilot-app-microsoft-ignite-releases/",
+          "summary": "Azure DevOps repositories and browser use are public previews. GitHub Enterprise Server support is GA in app 1.2.0 and later (first announced November 13). Cloud sessions are unavailable for Azure DevOps and GitHub Enterprise Server repositories."
+        }
+      ]
+    },
+    "p-github-copilot-cli": {
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "status": "ga",
+      "published": "2026-02-25",
+      "title": "GitHub Copilot CLI is now generally available",
+      "url": "https://blog.github.com/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/",
+      "scope": "The terminal-native Copilot CLI, not an IDE extension or the desktop app. Admin policy is required for Business and Enterprise. Later browser-use and Entra sign-in previews are separate features."
+    },
+    "p-computer-use": {
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "status": "ga",
+      "published": "2026-05",
+      "title": "Copilot Studio: May 2026 computer use GA",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new#may-2026",
+      "scope": "Computer use for agents and agent flows on the standard harness. Standalone tools and computer use on the Microsoft Copilot harness have separate preview or roadmap timing."
+    },
+    "p-customer-conversation-harness": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new#october-2026",
+      "modified": "2026-11-12",
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "scope": "The October release notes explicitly introduce the Customer Conversation harness in preview. Roadmap 575277 is a narrower Contact Center Admin Center creation capability and is still In development; its November forecast does not confirm whole-harness GA.",
+      "status": "preview",
+      "also": [
+        {
+          "title": "Official roadmap 575277 (feature-specific scope)",
+          "url": "https://www.microsoft.com/microsoft-365/roadmap?id=575277"
+        }
+      ]
+    },
+    "p-autonomous-agents-and-agent-accounts": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new#october-2026",
+      "modified": "2026-11-12",
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "scope": "October release notes explicitly mark both Microsoft Copilot harness agent accounts and autonomous event triggers Preview. This does not relabel autonomous agents on the standard harness.",
+      "status": "preview"
+    },
+    "p-mcp-connectors-and-plugins-in-github-copilot": {
+      "checked": "2026-12-02",
+      "verdict": "mixed",
+      "published": "2026-11-18",
+      "title": "Connectors preview and team plugin defaults GA",
+      "url": "https://blog.github.com/changelog/2026-11-18-connect-supabase-box-calendly-and-more-to-copilot/",
+      "scope": "This combined catalog label has no single verified lifecycle. Connectors are public preview; team plugin defaults are GA in the separate November 18 announcement. The existing Available label is retained, not certified as GA."
+    },
+    "p-microsoft-security-copilot-and-its-agents": {
+      "checked": "2026-12-02",
+      "verdict": "mixed",
+      "published": "2026-04",
+      "title": "Security Copilot: agent-specific release notes",
+      "url": "https://learn.microsoft.com/en-us/copilot/security/whats-new-copilot-security#april-2026",
+      "scope": "The combined label includes agents with separate release states: the retrieved release notes list Security Analyst Agent in public preview. The catalog GA label must not be read as GA for every agent; current whole-entry lifecycle remains unverified."
+    },
+    "p-microsoft-copilot-in-viva-insights": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/viva/insights/advanced/analyst/copilot-query",
+      "modified": "2026-08-18",
+      "checked": "2026-12-02",
+      "verdict": "unresolved",
+      "scope": "The current query-authoring article documents access and supported query types, but does not state Preview or a GA milestone. The related Copilot Dashboard launch is not this query-authoring feature."
+    },
+    "p-recall": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/windows/client-management/manage-recall",
+      "modified": "2025-12-10",
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "scope": "The managed-device Recall feature is explicitly named Recall (preview). This does not label Windows or all Copilot+ PC features Preview.",
+      "status": "preview"
+    },
+    "p-project-manager-agent": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/planner/turn-off-planner-agent",
+      "modified": "2026-08-18",
+      "checked": "2026-12-02",
+      "verdict": "unresolved",
+      "scope": "The linked article now covers Planner Agent and Planner Agent chat, not a separately identified Project Manager agent lifecycle. A renamed or related feature is not enough to confirm the old catalog label."
+    },
+    "p-agent-store-in-microsoft-copilot": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/copilot/manage/copilot-agent-store",
+      "modified": "2026-12-01",
+      "checked": "2026-12-02",
+      "verdict": "unresolved",
+      "scope": "The current article describes the Plugins page, formerly Agent Store. It does not establish an exact GA milestone for every store capability. A launched agent-submission enhancement is not whole-store lifecycle evidence."
+    },
+    "p-salesforce-in-copilot": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "modified": "2026-11-20",
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "scope": "The Salesforce federated connector (Copilotforce) is explicitly in public preview and uses the Salesforce beta MCP server.",
+      "status": "preview"
+    },
+    "p-other-dynamics-365-sales-agents": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/sales/ai-agent-overview",
+      "modified": "2026-11-20",
+      "checked": "2026-12-02",
+      "verdict": "mixed",
+      "scope": "This groups Sales Qualification, Opportunity, Research, and other capabilities. Research has a preview-specific FAQ; the umbrella does not have one verified lifecycle. Do not extend that subfeature label to every Sales agent."
+    },
+    "p-case-management-agent": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/case-management-global-settings",
+      "modified": "2026-11-27",
+      "checked": "2026-12-02",
+      "verdict": "unresolved",
+      "scope": "Current configuration guidance has no whole-agent preview declaration or explicit GA milestone. Launched email-classification enhancements do not by themselves establish all case creation, resolution, and closure operations as GA.",
+      "also": [
+        {
+          "title": "Official roadmap 576775 (feature-specific scope)",
+          "url": "https://www.microsoft.com/microsoft-365/roadmap?id=576775"
+        }
+      ]
+    },
+    "p-customer-intent-agent": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/contact-center/administer/overview-customer-intent-agent",
+      "modified": "2026-11-30",
+      "checked": "2026-12-02",
+      "verdict": "unresolved",
+      "scope": "The current overview describes assisted and self-service scenarios without a lifecycle declaration. Roadmap 577819 launches next-best actions only; it is not evidence that every Customer Intent Agent scenario is GA.",
+      "also": [
+        {
+          "title": "Official roadmap 577819 (feature-specific scope)",
+          "url": "https://www.microsoft.com/microsoft-365/roadmap?id=577819"
+        }
+      ]
+    },
+    "p-customer-knowledge-management-agent": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/set-up-customer-knowledge-management-agent",
+      "modified": "2026-11-27",
+      "checked": "2026-12-02",
+      "verdict": "unresolved",
+      "scope": "The current setup article distinguishes the current and classic experiences, but supplies no explicit whole-feature Preview or GA statement. Removing a preview heading alone is not launch evidence."
+    },
+    "p-scheduling-operations-agent": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/field-service/soa-overview",
+      "modified": "2026-09-18",
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "scope": "Scheduling Operations Agent is explicitly a preview feature. Roadmap 577807 and 576884 remain In development with March 2027 GA targets; a target is not a launch.",
+      "status": "preview",
+      "also": [
+        {
+          "title": "Official roadmap 577807 (feature-specific scope)",
+          "url": "https://www.microsoft.com/microsoft-365/roadmap?id=577807"
+        },
+        {
+          "title": "Official roadmap 576884 (feature-specific scope)",
+          "url": "https://www.microsoft.com/microsoft-365/roadmap?id=576884"
+        }
+      ]
+    },
+    "p-field-service-capabilities-in-service-agent": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/field-service/service-agent-overview",
+      "modified": "2026-11-23",
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "scope": "Field Service capabilities in Service Agent are explicitly preview. This is not a lifecycle claim for every Customer Service capability in the shared Service Agent.",
+      "status": "preview"
+    },
+    "p-account-reconciliation-agent": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/acct-rec-agent",
+      "modified": "2026-11-19",
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "scope": "The Account Reconciliation Agent article explicitly identifies production-ready preview. Production-ready preview is not GA.",
+      "status": "preview"
+    },
+    "p-expense-agent-time-and-expense-agent": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/project-operations/expense/expense-agent-overview",
+      "modified": "2026-09-18",
+      "checked": "2026-12-02",
+      "verdict": "mixed",
+      "scope": "Expense Agent is explicitly production-ready preview. The combined catalog entry also includes Time and Expense Agent approvals; the Expense Agent article alone cannot verify the combined lifecycle."
+    },
+    "p-procurement-agent-supplier-communications": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/procurement/procurement-agent-supplier-com-overview",
+      "modified": "2026-09-01",
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "scope": "Supplier communications is explicitly production-ready preview. This is limited to this Procurement Agent capability, not all procurement features.",
+      "status": "preview"
+    },
+    "p-payables-agent": {
+      "title": "Payables Agent GA and country expansion",
+      "url": "https://learn.microsoft.com/en-us/previous-versions/dynamics365/release-plan/2025wave2/smb/dynamics365-business-central/use-payables-agent-more-countries-regions",
+      "modified": "2026-08-27",
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "scope": "The release documentation explicitly says Payables Agent has become generally available and is no longer in preview. January 9, 2026 is the listed country expansion, not an invented original GA date. This archived release history is corroborated by the current Business Central Payables Agent overview; later invoice capabilities keep their own scope.",
+      "status": "ga"
+    },
+    "p-customer-insights-journeys-agents-and-copilot": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/copilot-overview",
+      "modified": "2026-10-13",
+      "checked": "2026-12-02",
+      "verdict": "mixed",
+      "scope": "This umbrella combines journey creation, query assist, email generation, and conversational journeys. The overview supplies no single lifecycle for that combination; Preview for one agent must not label all Copilot capabilities."
+    },
+    "p-microsoft-copilot-tuning-and-frontier-tuning": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/copilot/manage/copilot-tuning-overview",
+      "modified": "2026-11-19",
+      "checked": "2026-12-02",
+      "verdict": "mixed",
+      "scope": "Copilot Tuning is explicitly early access preview. The combined Frontier Tuning name is broader. Roadmap 552589 covers templates only and remains In development despite its June 2026 GA forecast.",
+      "also": [
+        {
+          "title": "Official roadmap 552589 (feature-specific scope)",
+          "url": "https://www.microsoft.com/microsoft-365/roadmap?id=552589"
+        }
+      ]
+    },
+    "p-microsoft-copilot-harness": {
+      "verdict": "verified",
+      "status": "ga",
+      "checked": "2026-12-02",
+      "published": "2026-08-03",
+      "modified": "2026-11-03",
+      "title": "Microsoft Copilot harness: general availability for production use",
+      "url": "https://techcommunity.microsoft.com/blog/copilot-studio-blog/more-powerful-agents-and-workflows-for-autonomous-business-processes-introducing/4542969",
+      "scope": "The August 3, 2026 production GA announcement supersedes the June production-ready preview. It used the former GitHub Copilot harness name. Microsoft's October 28 rename announcement confirms this is the Microsoft Copilot harness, with no change to existing agents' capabilities or billing. Natural-language authoring, memory, migration, and browser computer use retain their own preview or planned scope; none makes the whole harness Preview.",
+      "also": [
+        {
+          "title": "October 28, 2026: harness rename",
+          "url": "https://www.microsoft.com/en-us/copilot/blog/copilot-studio/the-github-copilot-harness-in-copilot-studio-is-now-the-microsoft-copilot-harness/"
+        },
+        {
+          "title": "Current harness overview and feature comparison",
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview"
+        },
+        {
+          "title": "Official roadmap 576272 (feature-specific scope)",
+          "url": "https://www.microsoft.com/microsoft-365/roadmap?id=576272"
+        }
+      ]
+    },
+    "p-copilot-studio-mcp-server-for-vs-code-github-copilot-cli": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/copilot-studio-mcp",
+      "modified": "2026-11-12",
+      "checked": "2026-12-02",
+      "verdict": "unresolved",
+      "scope": "The current Microsoft-published MCP server article and October release entry document availability without a Preview declaration or an explicit GA milestone. This server is not the separate preview MCP publication channel or a tool added to an agent."
+    },
+    "p-custom-engine-agents-for-microsoft-365": {
+      "title": "Custom engine agents generally available",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/whats-new-history#july-2025",
+      "modified": "2026-11-16",
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "scope": "The July 2025 release history explicitly announces custom engine agents GA. The earlier February app-channel preview and later file-upload enhancements are separate milestones.",
+      "status": "ga",
+      "published": "2025-07"
+    },
+    "p-api-plugins-and-mcp-actions-for-declarative-agents": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/plugins/overview-plugins",
+      "modified": "2026-11-16",
+      "checked": "2026-12-02",
+      "verdict": "unresolved",
+      "scope": "The current article documents API plugins and MCP actions but does not declare their combined lifecycle. Work IQ Dev Tools GA is tooling evidence, not proof every action transport or manifest capability is GA."
+    },
+    "p-copilot-projects": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/training/modules/github-copilot-across-environments/5-1-github-copilot-app",
+      "modified": "2026-06-17",
+      "checked": "2026-12-02",
+      "verdict": "unresolved",
+      "scope": "The mapped Learn unit is app-wide training, not a Projects release announcement. The app GA announcement does not verify Projects; the Projects documentation must be matched separately."
+    },
+    "p-third-party-coding-agents-on-github-agent-hq": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/visualstudio/ide/copilot-specialized-agents?view=visualstudio",
+      "modified": "2026-11-16",
+      "checked": "2026-12-02",
+      "verdict": "unresolved",
+      "scope": "The mapped article describes Visual Studio agents, not the GitHub.com Agent HQ feature in the catalog. This platform mismatch cannot verify the Preview label."
+    },
+    "p-github-copilot-modernization": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/azure/developer/github-copilot-app-modernization/overview",
+      "modified": "2026-11-20",
+      "checked": "2026-12-02",
+      "verdict": "unresolved",
+      "scope": "The overview documents modernization scenarios without a whole-product lifecycle statement. Availability of one language or migration workflow must not establish the entire modernization suite's status."
+    },
+    "p-github-advanced-security-with-copilot-autofix-and-secret-scanning": {
+      "verdict": "verified",
+      "status": "ga",
+      "checked": "2026-12-02",
+      "published": "2024-08-14",
+      "modified": "2024-08-14",
+      "title": "Copilot Autofix for CodeQL alerts generally available on GitHub.com",
+      "url": "https://blog.github.com/changelog/2024-08-14-copilot-autofix-for-codeql-code-scanning-alerts-is-now-generally-available/",
+      "scope": "GitHub.com Copilot Autofix is GA for GitHub Advanced Security customers. The mapped Learn article's public preview is specifically Azure DevOps (Azure Repos), a different platform. Agentic autofix and other later enhancements need separate evidence."
+    },
+    "p-microsoft-work-iq-api": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/api-overview",
+      "modified": "2026-11-18",
+      "checked": "2026-12-02",
+      "verdict": "mixed",
+      "scope": "Work IQ API is a suite: roadmap 559020 remote MCP and 559021 unified REST endpoint are Launched; 570673 Retrieve and 559018 Researcher access remain In development. No single Preview or GA label verifies every endpoint.",
+      "also": [
+        {
+          "title": "Official roadmap 559020 (feature-specific scope)",
+          "url": "https://www.microsoft.com/microsoft-365/roadmap?id=559020"
+        },
+        {
+          "title": "Official roadmap 559021 (feature-specific scope)",
+          "url": "https://www.microsoft.com/microsoft-365/roadmap?id=559021"
+        },
+        {
+          "title": "Official roadmap 570673 (feature-specific scope)",
+          "url": "https://www.microsoft.com/microsoft-365/roadmap?id=570673"
+        },
+        {
+          "title": "Official roadmap 559018 (feature-specific scope)",
+          "url": "https://www.microsoft.com/microsoft-365/roadmap?id=559018"
+        }
+      ]
+    },
+    "p-fabric-iq-ontology": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/fabric/iq/ontology/overview",
+      "modified": "2026-10-16",
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "scope": "The ontology item itself is explicitly Preview; this does not mark the entire Fabric platform Preview.",
+      "status": "preview"
+    },
+    "p-foundry-agent-service-memory": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-memory",
+      "modified": "2026-11-30",
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "scope": "Both Foundry Agent Service memory and the Memory Store API are explicitly preview. They are distinct from memory on Copilot Studio harnesses.",
+      "status": "preview"
+    },
+    "p-foundry-tool-catalog-and-toolboxes": {
+      "verdict": "verified",
+      "status": "ga",
+      "checked": "2026-12-02",
+      "published": "2026-06",
+      "modified": "2026-06-30",
+      "title": "Toolboxes in Microsoft Foundry generally available (Azure Updates 563481)",
+      "url": "https://azure.microsoft.com/en-us/updates?id=563481",
+      "scope": "Azure Updates 563481 explicitly marks Toolboxes Launched with June 2026 GA timing. The current Toolbox overview separately marks Skills Preview; that enhancement must not make all toolboxes Preview. The later September product roundup corroborates GA, not a second launch.",
+      "also": [
+        {
+          "title": "Toolbox overview: Skills preview",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/toolbox-overview"
+        }
+      ]
+    },
+    "p-agent-grid": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/azure/agent-grid/overview",
+      "modified": "2026-11-18",
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "scope": "Azure Agent Grid is explicitly limited preview for Azure Container Instances sandboxes and Azure Kubernetes Service; access is by request.",
+      "status": "preview"
+    },
+    "p-agent-sandbox-extension-for-aks": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/azure/aks/agent-sandbox-cluster-extension",
+      "modified": "2026-11-23",
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "scope": "The Agent Sandbox cluster extension itself is explicitly Preview. The optional Pod snapshot extension is a separate preview.",
+      "status": "preview"
+    },
+    "p-microsoft-fabric-horizondb": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/fabric/database/horizondb/overview",
+      "modified": "2026-11-20",
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "scope": "Fabric HorizonDB is explicitly in public preview, not a Preview label for all Fabric databases.",
+      "status": "preview"
+    },
+    "p-fabric-data-engineering-data-engineering-agent": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/data-engineering-agent-overview",
+      "modified": "2026-10-29",
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "scope": "The Data engineering agent (Project Osmos) is explicitly Preview, with separate preview terms and regional limits.",
+      "status": "preview"
+    },
+    "p-fabric-real-time-intelligence-operations-agents": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/operations-agent",
+      "modified": "2026-10-23",
+      "checked": "2026-12-02",
+      "verdict": "unresolved",
+      "scope": "Current operations-agent setup guidance does not state Preview or an explicit GA milestone. The absence of a preview heading is not sufficient to promote this capability."
+    },
+    "p-azure-container-apps-dynamic-sessions-and-sandboxes": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/azure/container-apps/sandboxes-overview",
+      "modified": "2026-11-10",
+      "checked": "2026-12-02",
+      "verdict": "mixed",
+      "scope": "The catalog combines dynamic sessions and persistent sandboxes. The linked sandbox overview recommends sandboxes for some scenarios but does not verify a single lifecycle for both offerings."
+    },
+    "p-azure-cosmos-db": {
+      "verdict": "verified",
+      "status": "ga",
+      "checked": "2026-12-02",
+      "published": "2017-05-10",
+      "modified": "2017-05-10",
+      "title": "Azure Cosmos DB general availability",
+      "url": "https://azure.microsoft.com/en-us/blog/azure-cosmos-db-microsofts-globally-distributed-multi-model-database-service/",
+      "scope": "The Azure Cosmos DB service is GA, explicitly announced May 10, 2017. This does not establish GA for every later vector, AI, or Agent Kit enhancement."
+    },
+    "p-windows-agentic-features": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/windows/ai/mcp/overview",
+      "modified": "2026-06-04",
+      "checked": "2026-12-02",
+      "verdict": "unresolved",
+      "scope": "The catalog is broader than the linked Windows MCP overview. The source does not establish a single lifecycle for all Windows agentic features; verify each Windows build and capability."
+    },
+    "p-mcp-server-governance": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/microsoft-agent-365/tooling-servers-overview",
+      "modified": "2026-11-19",
+      "checked": "2026-12-02",
+      "verdict": "mixed",
+      "scope": "Agent 365 governance and individual MCP servers have different scope. The article explicitly marks Calendar, Mail, SharePoint, OneDrive, Teams, and other managed servers Preview; that is not proof every governance control is Preview."
+    },
+    "p-power-platform-inventory": {
+      "verdict": "verified",
+      "status": "ga",
+      "checked": "2026-12-02",
+      "published": "2026-03-19",
+      "modified": "2026-03-19",
+      "title": "Power Platform inventory generally available",
+      "url": "https://www.microsoft.com/en-us/power-platform/blog/power-apps/whats-new-in-power-platform-march-2026-feature-update/",
+      "scope": "The March product update explicitly announces inventory GA. The current inventory documentation separately marks Power Pages inventory and the Power Platform CLI query interface Preview; those scopes do not reverse core inventory GA.",
+      "also": [
+        {
+          "title": "Current inventory scope and preview interfaces",
+          "url": "https://learn.microsoft.com/en-us/power-platform/admin/power-platform-inventory"
+        }
+      ]
+    },
+    "p-power-platform-security-overview": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/power-platform/admin/security/security-overview",
+      "modified": "2026-08-14",
+      "checked": "2026-12-02",
+      "verdict": "mixed",
+      "scope": "Security score is explicitly Preview. The article covers a broader security administration area, so that score does not establish a Preview lifecycle for every security control."
+    },
+    "p-data-security-investigations": {
+      "verdict": "verified",
+      "status": "ga",
+      "checked": "2026-12-02",
+      "published": "2026-01-27",
+      "modified": "2026-01-27",
+      "title": "Microsoft Purview Data Security Investigations GA confirmation",
+      "url": "https://techcommunity.microsoft.com/event/microsoft-security-events/ask-microsoft-anything-purview-data-security-investigations-part-2/4485393",
+      "scope": "The product team's January 27 event announcement explicitly states Data Security Investigations is now GA. This is a dated GA confirmation, not a claimed original launch day. DSPM integrations and later examinations have their own milestones."
+    },
+    "p-data-security-posture-management-dspm": {
+      "verdict": "verified",
+      "status": "ga",
+      "checked": "2026-12-02",
+      "published": "2026-05-21",
+      "modified": "2026-05-21",
+      "title": "New Microsoft Purview DSPM experience generally available",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/05/21/whats-new-in-microsoft-security-may-2026/",
+      "scope": "The May 21, 2026 product announcement confirms the new DSPM experience GA. Roadmap 532728 is Launched for Worldwide (Standard Multi-Tenant), with May 2026 GA timing. The similar-title roadmap 561036 applies to GCC, GCC High, and DoD and remains In development with a January 2027 target. These cloud-specific records are not contradictory. Partner-source setup and later enhancements retain their own lifecycle.",
+      "also": [
+        {
+          "title": "Official roadmap 532728 (feature-specific scope)",
+          "url": "https://www.microsoft.com/microsoft-365/roadmap?id=532728"
+        },
+        {
+          "title": "Official roadmap 561036 (feature-specific scope)",
+          "url": "https://www.microsoft.com/microsoft-365/roadmap?id=561036"
+        }
+      ]
+    },
+    "p-insider-risk-management-for-ai-and-agents": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/purview/insider-risk-management-monitoring-agents",
+      "modified": "2026-08-04",
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "scope": "The catalog's agent-monitoring capability is the explicitly Preview Risky Agents policy, not all Insider Risk Management.",
+      "status": "preview"
+    },
+    "p-security-copilot-agents-in-purview": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/purview/copilot-in-purview-agents-overview",
+      "modified": "2026-03-23",
+      "checked": "2026-12-02",
+      "verdict": "mixed",
+      "scope": "This combines triage and posture agents. The overview labels posture agents Preview, while roadmap 542790 now marks the DSPM posture agent Launched. That newer exact record supersedes the older preview for that agent only; the other agents require independent lifecycle review.",
+      "also": [
+        {
+          "title": "Official roadmap 542790 (feature-specific scope)",
+          "url": "https://www.microsoft.com/microsoft-365/roadmap?id=542790"
+        }
+      ]
+    },
+    "p-microsoft-purview-protection-policies-for-fabric": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/fabric/governance/protection-policies-overview",
+      "modified": "2026-11-24",
+      "checked": "2026-12-02",
+      "verdict": "unresolved",
+      "scope": "Current protection-policy guidance does not state Preview or provide an explicit GA milestone. Sensitivity-label support alone does not establish the lifecycle of the separate policy capability."
+    },
+    "p-sentinel-for-agentic-security": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/azure/sentinel/sentinel-overview",
+      "modified": "2026-07-20",
+      "checked": "2026-12-02",
+      "verdict": "mixed",
+      "scope": "The linked overview covers the established Sentinel service; individual MCP, data lake, graph, and agentic capabilities have separate lifecycles. The MCP-server preview cannot label the whole service or every agentic integration Preview."
+    },
+    "p-global-secure-access-for-ai": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-ai-prompt-injection-protection",
+      "modified": "2026-09-01",
+      "checked": "2026-12-02",
+      "verdict": "unresolved",
+      "scope": "The linked prompt-injection protection guidance is narrower than all Global Secure Access for AI and supplies no explicit whole-entry lifecycle. Verify protection mode, traffic scope, and licensing separately."
+    },
+    "p-intune-controls-for-local-ai-agents": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/intune/device-security/security-baselines/ref-openclaw-settings",
+      "modified": "2026-07-01",
+      "checked": "2026-12-02",
+      "verdict": "unresolved",
+      "scope": "A settings reference for the OpenClaw local-agent baseline is not a launch record for every Intune local-agent control. No explicit lifecycle for the entire catalog grouping was established."
+    },
+    "p-azure-policy-built-in-definitions-for-foundry": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/policy-reference",
+      "modified": "2026-11-24",
+      "checked": "2026-12-02",
+      "verdict": "mixed",
+      "scope": "The definition catalog contains individually versioned preview and non-preview policies. Egress-policy definitions marked Preview do not establish that all built-in Foundry policies are Preview."
+    },
+    "p-confidential-computing-for-ai": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/azure/confidential-computing/confidential-ai",
+      "modified": "2026-10-28",
+      "checked": "2026-12-02",
+      "verdict": "mixed",
+      "scope": "The Confidential AI overview calls specific confidential GPU virtual machines limited preview. The umbrella includes other hardware and partner solutions; one VM family must not determine all Confidential AI lifecycle labels."
+    },
+    "p-foundry-guardrails-and-controls": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview",
+      "modified": "2026-11-30",
+      "checked": "2026-12-02",
+      "verdict": "mixed",
+      "scope": "Agent content-safety guardrails are Preview. Network egress controls for hosted agents are GA except Transform rules, which remain Preview. Prompt agents with a harness are separately Preview. These scopes do not share one lifecycle."
+    },
+    "p-azure-ai-content-safety": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
+      "modified": "2026-11-30",
+      "checked": "2026-12-02",
+      "verdict": "mixed",
+      "scope": "The retirement notice explicitly lists Analyze Multimodal, custom categories (rapid), and other public-preview capabilities retiring April 30, 2027. Groundedness detection is separately labeled Preview in the feature table, but is not in that retirement list; the page's old caveat incorrectly included it."
+    },
+    "p-microsoft-copilot-code": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/copilot/code/overview",
+      "modified": "2026-11-17",
+      "checked": "2026-12-02",
+      "verdict": "mixed",
+      "scope": "The article explicitly identifies Copilot Code as a Frontier preview. The catalog already uses Frontier. The phrase live preview in the summary describes rendered output, not a separate release status."
+    },
+    "p-workforce-insights-agent": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/copilot/manage/overview-wfi-agent",
+      "modified": "2026-11-18",
+      "checked": "2026-12-02",
+      "verdict": "unresolved",
+      "scope": "Preview changes describes reviewing proposed configuration changes, not release maturity. This is a Frontier agent, but this wording does not independently confirm its lifecycle."
+    },
+    "p-sales-development-agent": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/sales/sales-dev-agent/sales-development-agent-overview",
+      "modified": "2026-11-13",
+      "checked": "2026-12-02",
+      "verdict": "mixed",
+      "scope": "The source explicitly identifies a preview available through the Microsoft 365 Frontier program. The catalog's Frontier label and the documentation title's Preview describe the same early-access scope, not conflicting GA evidence."
+    },
+    "p-runtime-protection-for-local-ai-agents": {
+      "title": "Official feature documentation",
+      "url": "https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-runtime-protection-overview",
+      "modified": "2026-11-20",
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "scope": "The Microsoft Defender for Endpoint article explicitly names AI Agent Runtime Protection Preview, including documented audit/block-mode caveats. This feature-specific evidence supersedes the catalog's GA badge; it does not label Defender for Endpoint itself Preview.",
+      "status": "preview"
+    }
+  },
+  "enrichmentCorrections": {
+    "p-microsoft-copilot-harness": {
+      "summary": "A generally available authoring and runtime environment for reasoning-heavy, multistep agents. Makers configure instructions, knowledge, tools, skills, a model, and connected agents on one Build tab. Natural-language agent authoring remains a preview capability.",
+      "highlights": [
+        "Creates, edits, and reasons over Word, Excel, PowerPoint, and PDF files natively.",
+        "Supports skills and per-user memory (preview), and runs each task in a secure sandbox.",
+        "Agents and workflows on this harness consume Copilot Credits through usage-based billing."
+      ],
+      "note": "The harness reached general availability on August 3, 2026 under its former GitHub Copilot harness name. Natural-language authoring, memory, and upgrades from the standard harness remain feature-specific previews. Browser computer use is separately tracked by Roadmap 576272 as In development.",
+      "alm": "Supported; evolving. Solutions / Application Lifecycle Management (\"ALM\") support is listed as supported in the current harness comparison. The preview upgrade operation is a separate capability, not a Preview label for ALM or the harness."
+    },
+    "p-azure-ai-content-safety": {
+      "note": "Analyze Multimodal, custom categories (rapid), and other listed public-preview capabilities retire April 30, 2027. Groundedness detection is separately labeled Preview; it is not included in that retirement list."
+    },
+    "p-foundry-tool-catalog-and-toolboxes": {
+      "note": "Toolboxes are generally available (Azure Updates 563481, June 2026). Skills within Toolbox remain Preview; availability of one enhancement does not change the whole toolbox lifecycle."
+    },
+    "p-power-platform-inventory": {
+      "note": "Core inventory is generally available. Power Pages inventory and the Power Platform CLI query interface retain feature-specific Preview designations in the current documentation."
+    }
+  }
+}

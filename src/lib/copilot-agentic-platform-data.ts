@@ -1,4 +1,5 @@
 import catalogJson from '@/data/copilot-agentic-platform/catalog.json';
+import iconManifestJson from '@/data/copilot-agentic-platform/icons.json';
 import {
   applyEnrichmentCorrections,
   applyReleaseReviews,
@@ -134,21 +135,21 @@ export function layerProducts(layer: CatalogLayer): CatalogProduct[] {
 
 /* ------------------------------------------------------------------ icons */
 
-const ICON_ALIASES: Record<string, string> = {
-  'hero-autopilot': 'copilot',
-  'hero-code': 'copilot',
-  'hero-cowork': 'copilot',
-  'layer-l2': 'layer-l1',
-};
+interface IconManifest {
+  /** Icon ids that reuse another icon's file. */
+  aliases: Record<string, string>;
+  /** File extension per bundled icon, written by the refresh script. */
+  files: Record<string, 'png' | 'svg'>;
+}
 
-const SVG_ICONS = new Set(['windows']);
+const iconManifest = iconManifestJson as IconManifest;
 
 /** Public path of a chart icon, or null when the id has no bundled asset. */
 export function iconPath(id: string | undefined): string | null {
   if (!id) return null;
-  const name = ICON_ALIASES[id] ?? id;
-  if (!/^[a-z0-9-]+$/.test(name)) return null;
-  return `/images/copilot-agentic-platform/${name}.${SVG_ICONS.has(name) ? 'svg' : 'png'}`;
+  const name = iconManifest.aliases[id] ?? id;
+  const extension = Object.hasOwn(iconManifest.files, name) ? iconManifest.files[name] : null;
+  return extension ? `/images/copilot-agentic-platform/${name}.${extension}` : null;
 }
 
 /* ------------------------------------------------------------- enrichment */
@@ -262,8 +263,7 @@ export const provenance = {
   roadmapFeedUrl: roadmap.source,
 };
 
-export const catalogSourceNote =
-  'Source: Microsoft Copilot and Agentic Platform Catalog snapshot (1 December 2026), with scoped official release evidence. Lifecycle review is partial; unreviewed labels are retained, not certified.';
+export const catalogSourceNote = `Source: Microsoft Copilot and Agentic Platform Catalog snapshot (${catalog.meta.asOf}), with scoped official release evidence. Lifecycle review is partial; unreviewed labels are retained, not certified.`;
 
 export const readingTips: string[] = [
   'Each box is one product or capability from the catalog snapshot. Lifecycle review is partial; see Details for evidence and coverage.',
