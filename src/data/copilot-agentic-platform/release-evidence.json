@@ -158,6 +158,85 @@
       "url": "https://blog.github.com/changelog/2026-02-25-github-copilot-cli-is-now-generally-available/",
       "scope": "The terminal-native Copilot CLI, not an IDE extension or the desktop app. Admin policy is required for Business and Enterprise. Later browser-use and Entra sign-in previews are separate features."
     },
+    "p-quality-evaluation-agent": {
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "status": "ga",
+      "published": "2026-02-05",
+      "title": "Quality Evaluation Agent: conversation capabilities GA",
+      "url": "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/02/05/quality-evaluation-agent-conversation-ga/",
+      "scope": "Case capabilities became generally available on October 24, 2025, and conversation capabilities on February 6, 2026, joining case evaluation as a GA feature. Evaluation of emails and coaching and development are labeled preview on Learn. Newer posts describe quality evaluation as a skill of a Quality Management agent, so the surrounding suite also appears under other names.",
+      "also": [
+        {
+          "title": "October 30, 2025: Quality Evaluation Agent case capabilities generally available",
+          "url": "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2025/10/30/elevate-support-excellence-with-quality-evaluation-agent/"
+        }
+      ]
+    },
+    "p-financial-reconciliation-agent": {
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "status": "ga",
+      "published": "2025-10-15",
+      "title": "Finance Agent release notes: Financial Reconciliation is generally available",
+      "url": "https://learn.microsoft.com/en-us/copilot/finance/whats-new/whats-new-october-2025",
+      "scope": "The October 2025 Finance Agent release notes say the Financial Reconciliation feature is now generally available, the Microsoft Dynamics 365 blog of October 20, 2025 lists it as Generally Available, and a May 27, 2026 Microsoft Copilot blog post still describes the Finance Agent solution as generally available. One Learn overview article, Reconciliation in Excel, still carries a prerelease banner. Variance Analysis is labeled preview in the May 2026 release notes, and Finance Agent in Copilot chat is labeled Frontier. Formerly the Data Reconciliation feature of Microsoft Copilot for Finance, and separate from the Account Reconciliation Agent in Dynamics 365 Finance.",
+      "also": [
+        {
+          "title": "October 20, 2025: Finance in Microsoft 365 Copilot",
+          "url": "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2025/10/20/empowering-finance-with-an-ai-assistant-in-microsoft-365-copilot/"
+        }
+      ]
+    },
+    "p-sales-order-agent": {
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "status": "ga",
+      "published": "2026-11-18",
+      "title": "Business Central Update 27.1: Sales Order Agent listed as generally available",
+      "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/whatsnew/whatsnew-update-27-1",
+      "scope": "The Business Central Update 27.1 what's new page lists the Sales Order Agent under General availability, and the setup article updated November 16, 2026 says the agent is listed under Generally available. Business Central only. The Item availability in Sales Order Agent capability is labeled preview in the overview article.",
+      "also": [
+        {
+          "title": "Set up Sales Order Agent",
+          "url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-order-agent-setup"
+        }
+      ]
+    },
+    "p-copilot-spaces": {
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "status": "ga",
+      "published": "2025-09-24",
+      "title": "Copilot Spaces is now generally available",
+      "url": "https://blog.github.com/changelog/2025-09-24-copilot-spaces-is-now-generally-available/",
+      "scope": "Generally available on github.com for all Copilot users since September 24, 2025, including access to spaces in IDEs through the remote GitHub MCP server. The Copilot Spaces API has its own general availability announcement dated May 18, 2026. GitHub Docs carries no preview label for Spaces.",
+      "also": [
+        {
+          "title": "May 18, 2026: Copilot Spaces API generally available",
+          "url": "https://blog.github.com/changelog/2026-05-18-copilot-spaces-api-now-generally-available/"
+        }
+      ]
+    },
+    "p-foundry-local-on-azure-local": {
+      "checked": "2026-12-02",
+      "verdict": "verified",
+      "status": "ga",
+      "published": "2026-11-17",
+      "title": "Microsoft Ignite 2026: Foundry Local is generally available on Azure Local",
+      "url": "https://techcommunity.microsoft.com/blog/azurearcblog/whats-new-with-sovereign-private-cloud-at-microsoft-ignite-2026/4573886",
+      "scope": "Microsoft announced at Ignite on November 17, 2026 that Foundry Local is now generally available on Azure Local, and the Azure blog repeated it on December 2, 2026. Documented on Learn as Foundry Local for Microsoft Sovereign Private Clouds; not the desktop Foundry Local SDK. Content safety guardrails, ARM64 hardware support, model deployment from the Microsoft Foundry portal (connected clusters only), and Agent Service are still preview, and Learn pages updated November 10 and 17, 2026 label the portal deployment path preview. Recheck when those pages are refreshed.",
+      "also": [
+        {
+          "title": "December 2, 2026: Azure blog on Foundry Local on Azure Local",
+          "url": "https://azure.microsoft.com/en-us/blog/from-sovereign-datacenters-to-the-factory-floor-azure-on-your-terms-at-microsoft-ignite-2026/"
+        },
+        {
+          "title": "Requirements for Foundry Local on Azure Local (ARM64 support in preview)",
+          "url": "https://learn.microsoft.com/en-us/azure/azure-sovereign-clouds/private/foundry-local/concept-requirements"
+        }
+      ]
+    },
     "p-computer-use": {
       "checked": "2026-12-02",
       "verdict": "verified",
@@ -166,21 +245,6 @@
       "title": "Copilot Studio: May 2026 computer use GA",
       "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new#may-2026",
       "scope": "Computer use for agents and agent flows on the standard harness. Standalone tools and computer use on the Microsoft Copilot harness have separate preview or roadmap timing."
-    },
-    "p-customer-conversation-harness": {
-      "title": "Official feature documentation",
-      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new#october-2026",
-      "modified": "2026-11-12",
-      "checked": "2026-12-02",
-      "verdict": "verified",
-      "scope": "The October release notes explicitly introduce the Customer Conversation harness in preview. Roadmap 575277 is a narrower Contact Center Admin Center creation capability and is still In development; its November forecast does not confirm whole-harness GA.",
-      "status": "preview",
-      "also": [
-        {
-          "title": "Official roadmap 575277 (feature-specific scope)",
-          "url": "https://www.microsoft.com/microsoft-365/roadmap?id=575277"
-        }
-      ]
     },
     "p-autonomous-agents-and-agent-accounts": {
       "title": "Official feature documentation",
@@ -258,13 +322,18 @@
       "scope": "This groups Sales Qualification, Opportunity, Research, and other capabilities. Research has a preview-specific FAQ; the umbrella does not have one verified lifecycle. Do not extend that subfeature label to every Sales agent."
     },
     "p-case-management-agent": {
-      "title": "Official feature documentation",
-      "url": "https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/case-management-global-settings",
-      "modified": "2026-11-27",
+      "verdict": "verified",
+      "status": "ga",
       "checked": "2026-12-02",
-      "verdict": "unresolved",
-      "scope": "Current configuration guidance has no whole-agent preview declaration or explicit GA milestone. Launched email-classification enhancements do not by themselves establish all case creation, resolution, and closure operations as GA.",
+      "published": "2025-10-21",
+      "title": "Dynamics 365 announcement: service agents reach general availability",
+      "url": "https://www.microsoft.com/en-us/dynamics-365/blog/business-leader/2025/10/21/from-systems-of-record-to-systems-of-action-dynamics-365-agentic-business-applications-for-the-frontier/",
+      "scope": "The October 21, 2025 announcement lists Case Management Agent among the service agents moving to general availability beginning October 24, 2025, and a November 14, 2025 product team post says it is now generally available after a public preview that began in April 2025. Features inside the agent keep their own lifecycle: autonomous follow-up and closure of cases is a production-ready preview feature, and shadow mode and simulations are preview. They do not make the whole agent Preview.",
       "also": [
+        {
+          "title": "November 14, 2025: create and update cases with Case Management Agent",
+          "url": "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2025/11/14/effortlessly-create-and-update-cases-with-case-management-agent/"
+        },
         {
           "title": "Official roadmap 576775 (feature-specific scope)",
           "url": "https://www.microsoft.com/microsoft-365/roadmap?id=576775"
@@ -272,13 +341,18 @@
       ]
     },
     "p-customer-intent-agent": {
-      "title": "Official feature documentation",
-      "url": "https://learn.microsoft.com/en-us/dynamics365/contact-center/administer/overview-customer-intent-agent",
-      "modified": "2026-11-30",
+      "verdict": "verified",
+      "status": "ga",
       "checked": "2026-12-02",
-      "verdict": "unresolved",
-      "scope": "The current overview describes assisted and self-service scenarios without a lifecycle declaration. Roadmap 577819 launches next-best actions only; it is not evidence that every Customer Intent Agent scenario is GA.",
+      "published": "2025-10-21",
+      "title": "Dynamics 365 announcement: service agents reach general availability",
+      "url": "https://www.microsoft.com/en-us/dynamics-365/blog/business-leader/2025/10/21/from-systems-of-record-to-systems-of-action-dynamics-365-agentic-business-applications-for-the-frontier/",
+      "scope": "The October 21, 2025 announcement lists Customer Intent Agent among the service agents moving to general availability beginning October 24, 2025, and a Learn release plan overview archived on April 20, 2026 says it is one of four AI agents that reached GA in October 2025. Intent-driven routing, which uses this agent, is a separate production-ready preview feature that supports the case channel only; it does not make the agent itself Preview.",
       "also": [
+        {
+          "title": "Dynamics 365 Customer Service 2026 release wave 1 overview (archived)",
+          "url": "https://learn.microsoft.com/en-us/previous-versions/dynamics365/release-plan/2026wave1/service/dynamics365-customer-service/"
+        },
         {
           "title": "Official roadmap 577819 (feature-specific scope)",
           "url": "https://www.microsoft.com/microsoft-365/roadmap?id=577819"
@@ -286,12 +360,19 @@
       ]
     },
     "p-customer-knowledge-management-agent": {
-      "title": "Official feature documentation",
-      "url": "https://learn.microsoft.com/en-us/dynamics365/customer-service/administer/set-up-customer-knowledge-management-agent",
-      "modified": "2026-11-27",
+      "verdict": "verified",
+      "status": "ga",
       "checked": "2026-12-02",
-      "verdict": "unresolved",
-      "scope": "The current setup article distinguishes the current and classic experiences, but supplies no explicit whole-feature Preview or GA statement. Removing a preview heading alone is not launch evidence."
+      "published": "2025-10-21",
+      "title": "Dynamics 365 announcement: service agents reach general availability",
+      "url": "https://www.microsoft.com/en-us/dynamics-365/blog/business-leader/2025/10/21/from-systems-of-record-to-systems-of-action-dynamics-365-agentic-business-applications-for-the-frontier/",
+      "scope": "The October 21, 2025 announcement lists Customer Knowledge Management Agent among the service agents moving to general availability beginning October 24, 2025, and a Learn release plan overview archived on April 20, 2026 says it is one of four AI agents that reached GA in October 2025. On the classic experience page, custom record types and automatic article updates are production-ready preview features. Learn documents a new setup experience beside the classic one, and neither page marks the agent itself as preview.",
+      "also": [
+        {
+          "title": "Dynamics 365 Customer Service 2026 release wave 1 overview (archived)",
+          "url": "https://learn.microsoft.com/en-us/previous-versions/dynamics365/release-plan/2026wave1/service/dynamics365-customer-service/"
+        }
+      ]
     },
     "p-scheduling-operations-agent": {
       "title": "Official feature documentation",
@@ -402,6 +483,33 @@
         }
       ]
     },
+    "p-customer-conversation-harness": {
+      "verdict": "verified",
+      "status": "ga",
+      "checked": "2026-12-02",
+      "published": "2026-11-18",
+      "title": "Microsoft Ignite 2026: Customer Conversation harness generally available",
+      "url": "https://www.microsoft.com/en-us/copilot/blog/copilot-studio/build-and-manage-business-processes-with-microsoft-copilot-studio/",
+      "scope": "The November 18, 2026 Microsoft Ignite post on Copilot Studio says the customer conversation harness is now generally available for customer-facing voice and chat, and Microsoft Contact Center Intelligence reached general availability the same day. The October 2026 release notes announced the harness in preview, which predates this statement, and the current Learn overview and harness comparison pages carry no preview label. This harness is separate from the Microsoft Copilot harness. The Contact Center Intelligence announcement lists per-agent model choice as coming soon, and connecting an agent to a live contact center is done in the Microsoft Contact Center Intelligence portal. Roadmap 575277 covers a narrower capability, Contact Center Admin Center users creating Contact Center Intelligence agents, is still In development, and does not change this status.",
+      "also": [
+        {
+          "title": "November 18, 2026: Microsoft Contact Center Intelligence is generally available",
+          "url": "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/11/18/microsoft-contact-center-intelligence-now-generally-available-transform-customer-interactions/"
+        },
+        {
+          "title": "Customer Conversation harness overview",
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview-customer-conversation"
+        },
+        {
+          "title": "October 2026 release notes: preview launch",
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new#october-2026"
+        },
+        {
+          "title": "Official roadmap 575277 (feature-specific scope)",
+          "url": "https://www.microsoft.com/microsoft-365/roadmap?id=575277"
+        }
+      ]
+    },
     "p-copilot-studio-mcp-server-for-vs-code-github-copilot-cli": {
       "title": "Official feature documentation",
       "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/copilot-studio-mcp",
@@ -445,12 +553,24 @@
       "scope": "The mapped article describes Visual Studio agents, not the GitHub.com Agent HQ feature in the catalog. This platform mismatch cannot verify the Preview label."
     },
     "p-github-copilot-modernization": {
-      "title": "Official feature documentation",
-      "url": "https://learn.microsoft.com/en-us/azure/developer/github-copilot-app-modernization/overview",
-      "modified": "2026-11-20",
+      "verdict": "verified",
+      "status": "ga",
       "checked": "2026-12-02",
-      "verdict": "unresolved",
-      "scope": "The overview documents modernization scenarios without a whole-product lifecycle statement. Availability of one language or migration workflow must not establish the entire modernization suite's status."
+      "published": "2026-03-11",
+      "modified": "2026-11-20",
+      "title": "GitHub Copilot modernization: current capabilities are generally available",
+      "url": "https://learn.microsoft.com/en-us/azure/developer/github-copilot-app-modernization/overview",
+      "scope": "The Learn overview lists IDE upgrades for .NET, Java, and C++, IDE migration scenarios for .NET and Java, and the modernization agent CLI for assessment and planning as general availability, and Microsoft announced general availability of the modernization agent on June 2, 2026. Formerly GitHub Copilot app modernization. Two Modernize CLI database workflows, SQL Server migration readiness and Oracle-to-PostgreSQL application migration, are public preview and keep that label.",
+      "also": [
+        {
+          "title": "June 2, 2026: modernization agent general availability",
+          "url": "https://techcommunity.microsoft.com/blog/appsonazureblog/closing-the-ai-readiness-gap-with-agentic-modernization/4524011"
+        },
+        {
+          "title": "Modernization agent overview (database workflows in public preview)",
+          "url": "https://learn.microsoft.com/en-us/azure/developer/github-copilot-app-modernization/modernization-agent/overview"
+        }
+      ]
     },
     "p-github-advanced-security-with-copilot-autofix-and-secret-scanning": {
       "verdict": "verified",
@@ -463,13 +583,22 @@
       "scope": "GitHub.com Copilot Autofix is GA for GitHub Advanced Security customers. The mapped Learn article's public preview is specifically Azure DevOps (Azure Repos), a different platform. Agentic autofix and other later enhancements need separate evidence."
     },
     "p-microsoft-work-iq-api": {
-      "title": "Official feature documentation",
-      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/api-overview",
-      "modified": "2026-11-18",
+      "verdict": "verified",
+      "status": "ga",
       "checked": "2026-12-02",
-      "verdict": "mixed",
-      "scope": "Work IQ API is a suite: roadmap 559020 remote MCP and 559021 unified REST endpoint are Launched; 570673 Retrieve and 559018 Researcher access remain In development. No single Preview or GA label verifies every endpoint.",
+      "published": "2026-06-23",
+      "title": "Work IQ APIs reached general availability on June 16, 2026",
+      "url": "https://techcommunity.microsoft.com/blog/PlannerBlog/enable-agentic-work-management-with-microsoft-planner-mcp-server/4529339",
+      "scope": "A June 23, 2026 Microsoft Tech Community post states that the Work IQ APIs reached general availability on June 16, 2026, and the Microsoft 365 Roadmap lists the unified REST endpoint (559021) and the remote MCP server (559020) as Launched. The June 2, 2026 announcements only promised that date, so this status rests on the later statements. The Work IQ MCP retrieve tool is public preview, and the Roadmap still lists Retrieve (570673) and Researcher access (559018) as In development; those keep their own lifecycle.",
       "also": [
+        {
+          "title": "Microsoft 365 Roadmap 559021: Work IQ APIs unified REST endpoint",
+          "url": "https://www.microsoft.com/microsoft-365/roadmap?id=559021"
+        },
+        {
+          "title": "Work IQ MCP overview (retrieve tool in public preview)",
+          "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview"
+        },
         {
           "title": "Official roadmap 559020 (feature-specific scope)",
           "url": "https://www.microsoft.com/microsoft-365/roadmap?id=559020"
@@ -559,20 +688,38 @@
       "status": "preview"
     },
     "p-fabric-real-time-intelligence-operations-agents": {
-      "title": "Official feature documentation",
-      "url": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/operations-agent",
-      "modified": "2026-10-23",
+      "verdict": "verified",
+      "status": "ga",
       "checked": "2026-12-02",
-      "verdict": "unresolved",
-      "scope": "Current operations-agent setup guidance does not state Preview or an explicit GA milestone. The absence of a preview heading is not sufficient to promote this capability."
+      "published": "2026-06-02",
+      "title": "Microsoft Build 2026: operations agents are generally available",
+      "url": "https://azure.microsoft.com/en-us/blog/microsoft-build-2026-building-agentic-apps-with-microsoft-fabric-and-microsoft-databases/",
+      "scope": "The June 2, 2026 Build blog announces that operations agents are now generally available, and a Learn article on workspace outbound access protection repeats that operations agent is generally available. Add-on capabilities keep their own preview labels: Investigator insights, pre-approved actions, root-cause analysis, the performance view, workspace outbound access protection for operations agents, Operations Agent for Pipelines in Data Factory, and the remote MCP server for operations agents. Trial capacities are not supported.",
+      "also": [
+        {
+          "title": "Outbound access protection for operations agents (feature in preview)",
+          "url": "https://learn.microsoft.com/en-us/fabric/security/workspace-outbound-access-protection-operations-agent"
+        }
+      ]
     },
     "p-azure-container-apps-dynamic-sessions-and-sandboxes": {
-      "title": "Official feature documentation",
-      "url": "https://learn.microsoft.com/en-us/azure/container-apps/sandboxes-overview",
-      "modified": "2026-11-10",
+      "verdict": "verified",
+      "status": "ga",
       "checked": "2026-12-02",
-      "verdict": "mixed",
-      "scope": "The catalog combines dynamic sessions and persistent sandboxes. The linked sandbox overview recommends sandboxes for some scenarios but does not verify a single lifecycle for both offerings."
+      "published": "2026-09-23",
+      "title": "Azure Container Apps Sandboxes, now generally available",
+      "url": "https://techcommunity.microsoft.com/blog/appsonazureblog/azure-container-apps-sandboxes-now-generally-available/4559125",
+      "scope": "Both members of the box are generally available: dynamic sessions were announced GA on November 19, 2024 (Python code interpreter and custom sessions), and Azure Container Apps Sandboxes were announced GA on September 23, 2026 and repeated in the November 17, 2026 Ignite post. Some capabilities keep their own preview labels: JavaScript code interpreter sessions, dynamic shell sessions with MCP support, sandbox connectors and triggers, and the Terraform provider for sandboxes.",
+      "also": [
+        {
+          "title": "November 19, 2024: dynamic sessions general availability",
+          "url": "https://techcommunity.microsoft.com/blog/appsonazureblog/azure-container-apps-dynamic-sessions-general-availability-and-more/4303561"
+        },
+        {
+          "title": "November 17, 2026: what's new in Azure Container Apps at Ignite",
+          "url": "https://techcommunity.microsoft.com/blog/appsonazureblog/whats-new-in-azure-container-apps-at-ignite26/4573042"
+        }
+      ]
     },
     "p-azure-cosmos-db": {
       "verdict": "verified",
@@ -678,20 +825,38 @@
       ]
     },
     "p-microsoft-purview-protection-policies-for-fabric": {
-      "title": "Official feature documentation",
-      "url": "https://learn.microsoft.com/en-us/fabric/governance/protection-policies-overview",
-      "modified": "2026-11-24",
+      "verdict": "verified",
+      "status": "ga",
       "checked": "2026-12-02",
-      "verdict": "unresolved",
-      "scope": "Current protection-policy guidance does not state Preview or provide an explicit GA milestone. Sensitivity-label support alone does not establish the lifecycle of the separate policy capability."
+      "published": "2025-09-16",
+      "title": "Purview Information Protection policies for Fabric items: generally available",
+      "url": "https://www.microsoft.com/en-us/security/blog/2025/09/16/microsoft-purview-innovations-for-your-fabric-data-unify-data-security-and-governance-for-the-ai-era/",
+      "scope": "The September 16, 2025 Microsoft Security blog says Microsoft Purview Information Protection policies for Fabric items are now generally available, and Learn's Fabric overview of protection policies carries no preview label. The (preview) labels that remain on Learn sit on the shared Purview portal page name and an umbrella article that also cover Azure sources, whose own article is labeled preview. This covers native Fabric items and Power BI semantic models; the overview lists Power BI reports and dashboards as not supported. The announcement uses the name Information Protection policies for Fabric items.",
+      "also": [
+        {
+          "title": "Protection policies in Microsoft Fabric",
+          "url": "https://learn.microsoft.com/en-us/fabric/governance/protection-policies-overview"
+        }
+      ]
     },
     "p-sentinel-for-agentic-security": {
-      "title": "Official feature documentation",
-      "url": "https://learn.microsoft.com/en-us/azure/sentinel/sentinel-overview",
-      "modified": "2026-07-20",
+      "verdict": "verified",
+      "status": "ga",
       "checked": "2026-12-02",
-      "verdict": "mixed",
-      "scope": "The linked overview covers the established Sentinel service; individual MCP, data lake, graph, and agentic capabilities have separate lifecycles. The MCP-server preview cannot label the whole service or every agentic integration Preview."
+      "published": "2025-11-18",
+      "title": "Microsoft Sentinel MCP server and graph: generally available",
+      "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/microsoft-sentinel-mcp-server---generally-available-with-exciting-new-capabiliti/4470125",
+      "scope": "The box names a platform, not a single product, and each named part has a dated GA announcement: the Sentinel data lake on September 30, 2025, and the MCP server and the graph on November 18, 2025 (graph GA starting December 1, 2025). Custom graphs and the graph MCP tool collection keep their own preview labels, and a Learn link label on the Sentinel overview still reads (preview) for the MCP server. These do not make the platform Preview.",
+      "also": [
+        {
+          "title": "November 18, 2025: Sentinel graph generally available",
+          "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/uncover-hidden-security-risks-with-microsoft-sentinel-graph/4469437"
+        },
+        {
+          "title": "September 30, 2025: Sentinel data lake generally available",
+          "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/microsoft-sentinel-data-lake-is-now-generally-available/4456342"
+        }
+      ]
     },
     "p-global-secure-access-for-ai": {
       "title": "Official feature documentation",
